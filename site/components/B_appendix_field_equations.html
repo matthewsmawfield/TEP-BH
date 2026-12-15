@@ -1,9 +1,9 @@
-<h1>Appendix B — Strong-Field EFT Action and Reduced Field Equations</h1>
+<h1>Appendix B — Strong-Field Curvature Action and Reduced Field Equations</h1>
 <p>
- This appendix records the strong-field EFT action, the reduced radial system obtained by substituting the spherical ansatz of Section 2.3, and the parameter set that defines the solutions integrated by the pipeline. The equations are written in geometrized units $G = c = 1$.
+ This appendix records the strong-field curvature-coupled action, the reduced radial system obtained by substituting the spherical ansatz of Section 2.3, and the parameter set that defines the solutions integrated by the pipeline. The equations are written in geometrized units $G = c = 1$.
 </p>
 
-<h2>B.1 Strong-Field EFT Action and Frame Assignment</h2>
+<h2>B.1 Strong-Field Curvature Action and Frame Assignment</h2>
 <p>
 The strong-field TEP action used by Bahrain is the canonical TEP action (Section 2.1) augmented by the leading curvature operator — the shift-symmetric scalar–Gauss–Bonnet coupling:
 </p>
@@ -15,7 +15,7 @@ The strong-field TEP action used by Bahrain is the canonical TEP action (Section
 </div>
 
 <p>
-where $\mathcal{G} = R^2 - 4R_{\mu\nu}R^{\mu\nu} + R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}$ is the Gauss–Bonnet invariant, $f(\phi) = \eta\,\phi$ is the shift-symmetric coupling, and the matter metric for the spherical strong-field benchmark is (with the canonical preferred-foliation unstretched-space decomposition evaluated for the optical shadow in Section 8, Step 36):
+where $\mathcal{G} = R^2 - 4R_{\mu\nu}R^{\mu\nu} + R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}$ is the Gauss–Bonnet invariant, $f(\phi) = \alpha_{\rm GB}\,\phi$ is the shift-symmetric coupling, and the matter metric for the spherical strong-field benchmark is (with the canonical reciprocal causal-area decomposition evaluated for the optical shadow in Section 8, Step 36):
 </p>
 
 <div class="equation">
@@ -25,7 +25,7 @@ where $\mathcal{G} = R^2 - 4R_{\mu\nu}R^{\mu\nu} + R_{\mu\nu\rho\sigma}R^{\mu\nu
 </div>
 
 <p>
-The terms are organised as follows. The Einstein–Hilbert term $R/(16\pi)$, the canonical scalar kinetic $-\frac12(\nabla\phi)^2$, the potential $V(\phi)$, and the conformal–disformal matter coupling $S_m[\tilde g]$ constitute the fundamental TEP sector (Section 2.1). The scalar–Gauss–Bonnet coupling $f(\phi)\,\mathcal{G}$ is the leading curvature operator of the strong-field EFT: it is the lowest-dimension higher-curvature term that couples the temporal field to the gravitational geometry and supplies real backreaction. The regularising nonlinear coefficients — higher-order curvature couplings and potential terms that control the deep-region profile — are EFT corrections to this leading operator, selected by the joint requirements of global regularity and observation (Section 4).
+The terms are organised as follows. The Einstein–Hilbert term $R/(16\pi)$, the canonical scalar kinetic $-\frac12(\nabla\phi)^2$, the potential $V(\phi)$, and the conformal–disformal matter coupling $S_m[\tilde g]$ constitute the fundamental TEP sector (Section 2.1). The scalar–Gauss–Bonnet coupling $f(\phi)\,\mathcal{G}$ is the leading curvature operator of the strong-field chronometric action: it is the lowest-dimension higher-curvature term that couples the temporal field to the gravitational geometry and supplies real backreaction. The regularising nonlinear coefficients — higher-order curvature couplings and potential terms that control the deep-region profile — are higher-curvature completions of this leading operator, selected by the joint requirements of global regularity and observation (Section 4).
 </p>
 <p>
 The dimensionless coupling is $\eta \equiv 3\alpha_{\rm GB}/M^2$; the temporal-well branch uses $\eta = +0.3$ as the fiducial benchmark (Section 4, step_12 of the pipeline), the floor value at which the step_33 interior construction exhibits dynamical regularisation (Paper 0 — an explored approach to the construction target, not yet an established global solution); the dimensionless coupling $\eta \equiv 3\alpha_{\rm GB}/M^2$ varies with mass for a fixed action constant $\alpha_{\rm GB}$, with $\sqrt{\alpha_{\rm GB}} \lesssim 1.2$ km giving $|\eta| \leq 2.0 \times 10^{-2}$ (10 $M_\odot$), $2.2 \times 10^{-3}$ (30 $M_\odot$), $4.7 \times 10^{-4}$ (65 $M_\odot$). The fixed $\eta = +0.3$ is a branch parameter for the temporal-well construction, not a universal constant; the construction generalizes to $\eta(M) = 3\alpha_{\rm GB}/M^2$. In code units ($M=1$), $\alpha_{\rm GB} = \eta/3$. The perturbative parameter is $\zeta \equiv \alpha_{\rm GB}^2/M^4 = \eta^2/9 \ll 1$. The shift-symmetric Gauss–Bonnet coupling is $f(\phi)=\alpha_{\rm GB}\phi$, so $df/d\phi=\alpha_{\rm GB}$; the scalar equation therefore carries the source $-\alpha_{\rm GB}\mathcal G$. The potential is $V = 0$ for the sGB branch (massless scalar); the interior completion instead runs on the corpus master potential $V(u) = (\lambda/4)\,u^{4}e^{-(u/u_s)^{4}} + V_0\,e^{-(u_s/u)^{4}}$ of Paper 0 (§8), whose essential-singularity floor is the Planck-scale regularisation surface invoked in Section 4. The time-dependent generalisation $\phi(v,r) = qv + \psi(r)$ of Section 2.3 uses the same $f(\phi)$.
@@ -127,10 +127,10 @@ where the $-\alpha_{\rm GB}\,\mathcal{G}$ term is the Gauss–Bonnet geometric s
 
 <h2>B.5 Model Parameters</h2>
 <p>
- The pipeline uses the dimensionless field $\phi=\Phi/M_*$ and geometrized units $G=c=1$, followed by the numerical normalization $M=1$. Thus radii and curve parameters are reported in $M$, curvature-squared diagnostics in $M^{-4}$, and three-volumes in $M^3$. $A$ and $\phi$ are dimensionless; $B_0=1$ denotes $B_0=1\,M^2$ in the implemented metric convention, so that $B\,\partial\phi\,\partial\phi$ is dimensionless. The conformal coupling is $A(\phi) = A_0\,e^{\beta_A \phi}$ with $\beta_A = -1$ (the dimensionless strong-field coupling $d\ln A/d\phi$) frozen across all strong-field calculations; this corresponds to the Jakarta convention $A(\Phi) = \exp(\beta_A \Phi/M_{\rm Pl})$ with the identification $\phi = \Phi/M_*$ and $M_* = M_{\rm Pl}/|\beta_A|$. The weak-field corpus figure $0.013$ is the cosmological field-deviation amplitude $\phi_0$ (Paper 0 §2), not a bare coupling; Solar-System safety is instead supplied by the screened source charge, which Cassini constrains to $S_\Sigma^{(\odot)} \lesssim 1.15 \times 10^{-5}$ under the unified unstretched-space PPN mapping ($5.8 \times 10^{-6}$ on the isotropic-conformal benchmark; solved two-branch solar profile $y_{\rm tb}(1.6\,R_\odot)=2.16\times 10^{-8}$, $|\gamma_{\rm PPN}-1|=4.32\times 10^{-8}\ll 2.3\times 10^{-5}$), while the unscreened bare coupling is $\beta_A = -1$.
+ The pipeline uses the dimensionless field $\phi=\Phi/M_*$ and geometrized units $G=c=1$, followed by the numerical normalization $M=1$. Thus radii and curve parameters are reported in $M$, curvature-squared diagnostics in $M^{-4}$, and three-volumes in $M^3$. $A$ and $\phi$ are dimensionless; $B_0=1$ denotes $B_0=1\,M^2$ in the implemented metric convention, so that $B\,\partial\phi\,\partial\phi$ is dimensionless. The conformal coupling is $A(\phi) = A_0\,e^{\beta_A \phi}$ with $\beta_A = -1$ (the dimensionless strong-field coupling $d\ln A/d\phi$) frozen across all strong-field calculations; this corresponds to the Jakarta convention $A(\Phi) = \exp(\beta_A \Phi/M_{\rm Pl})$ with the identification $\phi = \Phi/M_*$ and $M_* = M_{\rm Pl}/|\beta_A|$. The weak-field corpus figure $0.013$ is the cosmological field-deviation amplitude $\phi_0$ (Paper 0 §2), not a bare coupling; Solar-System safety is supplied directly by Paper 0's canonical $\sigma=1$ Causal Area Reciprocity metric ($\gamma_{\rm PPN}^{\rm conf}-1\equiv 0$) and two-branch kinetic screening ($y_{\rm tb}(1.6\,R_\odot)=2.16\times 10^{-8}$, clearing Cassini even on the $\sigma=0$ diagnostic at $|\gamma_{\rm PPN}-1|=4.32\times 10^{-8}\ll 2.3\times 10^{-5}$), while the unscreened bare coupling is $\beta_A = -1$.
 </p>
 <p>
- Two solution branches are integrated by the pipeline, both within the fixed strong-field EFT action of equation $\eqref{eq:appB_1}$:
+ Two solution branches are integrated by the pipeline, both within the fixed strong-field chronometric action of equation $\eqref{eq:appB_1}$:
 </p>
 <ul>
  <li><strong>Fixed-background prototype</strong> (step_01): the geometric metric is held fixed to Schwarzschild, and the scalar is prescribed as $\phi(r) = \phi_0\ln(r/r_h)\,S(r)$. This branch establishes the Schwarzschild incompatibility (Section 3) and validates the matter-metric signature/invertibility construction. It is not a coupled solution.</li>
@@ -163,7 +163,6 @@ where the $-\alpha_{\rm GB}\,\mathcal{G}$ term is the Gauss–Bonnet geometric s
  <tbody>
  <tr><td>sGB coupling</td><td>$\alpha_{\rm GB}$</td><td>$\eta M^2/3$</td><td>shift-symmetric GB coupling $f(\phi)=\alpha_{\rm GB}\phi$; coefficient of $\mathcal{G}$ in the scalar equation; temporal-well branch</td></tr>
  <tr><td>Dimensionless sGB coupling</td><td>$\eta$</td><td>$+0.3$</td><td>$\eta = 3\alpha_{\rm GB}/M^2$; temporal-well branch, interior-regularity floor</td></tr>
- <tr><td>Dimensionless coupling</td><td>$\eta$</td><td>$3\alpha_{\rm GB}/M^2 = +0.3$</td><td>temporal-well branch, interior-regularity floor</td></tr>
  <tr><td>Potential</td><td>$V(\phi)$</td><td>$0$</td><td>massless scalar in the sGB branch</td></tr>
  <tr><td>Scalar charge</td><td>$Q_s$</td><td>$2\alpha_{\rm GB}/M$ ($2\eta/3$ when $M=1$)</td><td>Coulomb-like $1/r$ falloff</td></tr>
  </tbody>

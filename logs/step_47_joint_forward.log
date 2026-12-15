@@ -1,76 +1,76 @@
-[23:33:14] [INFO] 
-[23:33:14] [INFO] ================================================================================
-[23:33:14] [INFO]    ======================================================================
-[23:33:14] [INFO] ================================================================================
-[23:33:14] [INFO] 
-[23:33:14] [INFO] 
-[23:33:14] [INFO] ================================================================================
-[23:33:14] [INFO]    STEP 04 (INFERENCE): JOINT FORWARD-MODEL
-[23:33:14] [INFO] ================================================================================
-[23:33:14] [INFO] 
-[23:33:14] [INFO] 
-[23:33:14] [INFO] ================================================================================
-[23:33:14] [INFO]      Composition vs Calibration Hypotheses
-[23:33:14] [INFO] ================================================================================
-[23:33:14] [INFO] 
-[23:33:14] [INFO] 
-[23:33:14] [INFO] ================================================================================
-[23:33:14] [INFO]    ======================================================================
-[23:33:14] [INFO] ================================================================================
-[23:33:14] [INFO] 
-[23:33:14] [INFO] 
-[23:33:14] [INFO] Separating two distinct TEP claims:
-[23:33:14] [INFO]   H_composition: M_matter < M_GR-fit  (less material mass)
-[23:33:14] [INFO]   H_calibration: M_g < M_GR-fit       (gravitational mass calibrated)
-[23:33:14] [INFO] 
-[23:33:14] [INFO]   M_GR-fit = 4.2967e+06 M_sun
-[23:33:14] [INFO]   M_g (TEP) = 4.3112e+06 M_sun
-[23:33:14] [INFO]   eta_TEP = 1.0000 ± 0.7571
-[23:33:14] [INFO] 
-[23:33:14] [INFO] 
-[23:33:14] [INFO] ================================================================================
-[23:33:14] [INFO]    --- Hypothesis separation ---
-[23:33:14] [INFO] ================================================================================
-[23:33:14] [INFO] 
-[23:33:14] [INFO]   M_g      = 4.3112e+06 M_sun
-[23:33:14] [INFO]   M_matter = 4.3060e+06 M_sun
-[23:33:14] [INFO]   Ratio M_g/M_matter = 1.00121769
-[23:33:14] [INFO]   T_P = 1.00012184, S_a = 1.00097376, D_dyn = 1.00000001
-[23:33:14] [INFO] 
-[23:33:14] [INFO]   H_composition (M_matter < M_g): True
-[23:33:14] [INFO]   H_calibration (M_g < M_GR-fit): False
-[23:33:14] [INFO]   M_phantom = 5.2434e+03 M_sun (1.216213e-03 fraction)
-[23:33:14] [INFO] 
-[23:33:14] [INFO] 
-[23:33:14] [INFO] ================================================================================
-[23:33:14] [INFO]    --- Proper-volume diagnostic C_V ---
-[23:33:14] [INFO] ================================================================================
-[23:33:14] [INFO] 
-[23:33:14] [INFO]   At pericentre (r = 1370 R_s):
-[23:33:14] [INFO]     C_V (eta=0.9999999999995881) = 1.00164560
-[23:33:14] [INFO]     C_V (eta=0, GR)    = 1.00054873
-[23:33:14] [INFO]     V_proper / V_apparent = 1.00164560
-[23:33:14] [INFO] 
-[23:33:14] [INFO]   At apocentre (r = 23759 R_s):
-[23:33:14] [INFO]     C_V (eta=0.9999999999995881) = 1.00009521
-[23:33:14] [INFO] 
-[23:33:14] [INFO]   -> C_V ~ 1: no significant volume distortion at S2 scales
-[23:33:14] [INFO] 
-[23:33:14] [INFO] 
-[23:33:14] [INFO] ================================================================================
-[23:33:14] [INFO]    --- Interpretation ---
-[23:33:14] [INFO] ================================================================================
-[23:33:14] [INFO] 
-[23:33:14] [INFO]   At S2 pericentre (r ~ 1370 R_s):
-[23:33:14] [INFO]   TEP conformal factor A ~ 1.000243
-[23:33:14] [INFO]   C_V - 1 ~ 1.65e-03
-[23:33:14] [INFO]   TEP M_phantom fraction ~ 1.22e-03
-[23:33:14] [INFO] 
-[23:33:14] [INFO]   The S-star data at current precision cannot distinguish:
-[23:33:14] [INFO]     - H_composition from H_calibration
-[23:33:14] [INFO]     - TEP from GR (eta_TEP consistent with 0)
-[23:33:14] [INFO]   The decisive test requires horizon-scale observations.
-[23:33:14] [INFO] 
-[23:33:14] [INFO]   Saved: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-BH/data/processed/sstar_joint_forward.json
-[23:33:14] [INFO] 
-[23:33:14] [INFO]   NEXT: step_48_likelihood.py — formal likelihood comparison
+[13:41:56] [INFO] 
+[13:41:56] [INFO] ================================================================================
+[13:41:56] [INFO]    ======================================================================
+[13:41:56] [INFO] ================================================================================
+[13:41:56] [INFO] 
+[13:41:56] [INFO] 
+[13:41:56] [INFO] ================================================================================
+[13:41:56] [INFO]    STEP 04 (INFERENCE): JOINT FORWARD-MODEL
+[13:41:56] [INFO] ================================================================================
+[13:41:56] [INFO] 
+[13:41:56] [INFO] 
+[13:41:56] [INFO] ================================================================================
+[13:41:56] [INFO]      Composition vs Calibration Hypotheses
+[13:41:56] [INFO] ================================================================================
+[13:41:56] [INFO] 
+[13:41:56] [INFO] 
+[13:41:56] [INFO] ================================================================================
+[13:41:56] [INFO]    ======================================================================
+[13:41:56] [INFO] ================================================================================
+[13:41:56] [INFO] 
+[13:41:56] [INFO] 
+[13:41:56] [INFO] Separating two distinct TEP claims:
+[13:41:56] [INFO]   H_composition: M_matter < M_GR-fit  (less material mass)
+[13:41:56] [INFO]   H_calibration: M_g < M_GR-fit       (gravitational mass calibrated)
+[13:41:56] [INFO] 
+[13:41:56] [INFO]   M_GR-fit = 4.3300e+06 M_sun
+[13:41:56] [INFO]   M_g (TEP) = 4.3300e+06 M_sun
+[13:41:56] [INFO]   eta_TEP = 0.0000 ± 2.0000
+[13:41:56] [INFO] 
+[13:41:56] [INFO] 
+[13:41:56] [INFO] ================================================================================
+[13:41:56] [INFO]    --- Hypothesis separation ---
+[13:41:56] [INFO] ================================================================================
+[13:41:56] [INFO] 
+[13:41:56] [INFO]   M_g      = 4.3300e+06 M_sun
+[13:41:56] [INFO]   M_matter = 4.3300e+06 M_sun
+[13:41:56] [INFO]   Ratio M_g/M_matter = 1.00000000
+[13:41:56] [INFO]   T_P = 1.00035929, S_a = 1.00071819, D_dyn = 1.00000000
+[13:41:56] [INFO] 
+[13:41:56] [INFO]   H_composition (M_matter < M_g): False
+[13:41:56] [INFO]   H_calibration (M_g < M_GR-fit): True
+[13:41:56] [INFO]   M_phantom = -5.5879e-09 M_sun (-1.290517e-15 fraction)
+[13:41:56] [INFO] 
+[13:41:56] [INFO] 
+[13:41:56] [INFO] ================================================================================
+[13:41:56] [INFO]    --- Proper-volume diagnostic C_V ---
+[13:41:56] [INFO] ================================================================================
+[13:41:56] [INFO] 
+[13:41:56] [INFO]   At pericentre (r = 1392 R_s):
+[13:41:56] [INFO]     C_V (eta=2.504030491257917e-12) = 1.00053973
+[13:41:56] [INFO]     C_V (eta=0, GR)    = 1.00053973
+[13:41:56] [INFO]     V_proper / V_apparent = 1.00053973
+[13:41:56] [INFO] 
+[13:41:56] [INFO]   At apocentre (r = 23547 R_s):
+[13:41:56] [INFO]     C_V (eta=2.504030491257917e-12) = 1.00003235
+[13:41:56] [INFO] 
+[13:41:56] [INFO]   -> C_V ~ 1: no significant volume distortion at S2 scales
+[13:41:56] [INFO] 
+[13:41:56] [INFO] 
+[13:41:56] [INFO] ================================================================================
+[13:41:56] [INFO]    --- Interpretation ---
+[13:41:56] [INFO] ================================================================================
+[13:41:56] [INFO] 
+[13:41:56] [INFO]   At S2 pericentre (r ~ 1392 R_s):
+[13:41:56] [INFO]   TEP conformal factor A ~ 1.000000
+[13:41:56] [INFO]   C_V - 1 ~ 5.40e-04
+[13:41:56] [INFO]   TEP M_phantom fraction ~ 1.29e-15
+[13:41:56] [INFO] 
+[13:41:56] [INFO]   The S-star data at current precision cannot distinguish:
+[13:41:56] [INFO]     - H_composition from H_calibration
+[13:41:56] [INFO]     - TEP from GR (eta_TEP consistent with 0)
+[13:41:56] [INFO]   The decisive test requires horizon-scale observations.
+[13:41:56] [INFO] 
+[13:41:56] [INFO]   Saved: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-BH/data/processed/sstar_joint_forward.json
+[13:41:56] [INFO] 
+[13:41:56] [INFO]   NEXT: step_48_likelihood.py — formal likelihood comparison

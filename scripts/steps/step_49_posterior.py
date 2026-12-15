@@ -50,7 +50,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 sys.path.insert(0, str(PROJECT_ROOT / "scripts" / "steps"))
 sys.path.insert(0, str(PROJECT_ROOT / "scripts" / "steps" / "inference"))
 
-from step_46_tep_transfer import tep_residuals
+from step_46_tep_transfer import tep_residuals, PARAM_NAMES_TEP
 from step_45_mass_bias import (
     temporal_transfer_factor,
     spatial_calibration_factor,
@@ -84,12 +84,18 @@ PRIOR_BOUNDS = {
     "Omega": (0, 360),
     "T": (5, 30),
     "t_peri": (1990, 2030),
-    "x0": (-1, 1),
-    "y0": (-1, 1),
-    "eta_TEP": (0.0, 1.0),
+    "x0": (-0.5, 0.5),
+    "y0": (-0.5, 0.5),
+    "vx0": (-0.05, 0.05),
+    "vy0": (-0.05, 0.05),
+    "v_rad0": (-200.0, 200.0),
+    "eta_TEP": (0.0, 2.0),
 }
 
-PARAM_NAMES = ["M_BH", "R0", "a", "e", "i", "omega", "Omega", "T", "t_peri", "x0", "y0", "eta_TEP"]
+PARAM_NAMES = [
+    "M_BH", "R0", "a", "e", "i", "omega", "Omega", "T", "t_peri",
+    "x0", "y0", "vx0", "vy0", "v_rad0", "eta_TEP",
+]
 
 # R0 prior (same soft prior used in steps 01 and 03 to break the M_BH--R0 degeneracy)
 R0_PRIOR = 8320.0
@@ -160,23 +166,24 @@ def run_metropolis_hastings(log_post, theta0, n_samples, n_burn, astrometry, spe
     return samples, accept_rate
 
 
-def run_emcee(log_post, theta0, n_walkers, n_samples, n_burn, astrometry, spectroscopy):
-    """Run emcee ensemble sampler if available."""
+def run_emcee(log_post, theta0, perr0, n_walkers, n_samples, n_burn, astrometry, spectroscopy):
+    """Run emcee ensemble sampler initialized from Step 46 fitted scales with full
+    prior dispersion across eta_TEP so the 15D chain mixes cleanly."""
     import emcee
 
     ndim = len(theta0)
+    rng = np.random.default_rng(42)
 
-    # Initialize walkers around theta0
-    perturbations = np.array([
-        0.01 * (PRIOR_BOUNDS[name][1] - PRIOR_BOUNDS[name][0])
-        for name in PARAM_NAMES
-    ])
-    p0 = theta0 + np.random.normal(0, perturbations, (n_walkers, ndim))
-
-    # Ensure within bounds
+    # Initialize the 14 well-constrained orbital/frame parameters around the MLE
+    # using 0.25 * fitted 1-sigma errors, and disperse eta_TEP uniformly across [0.02, 1.95]
+    p0 = np.zeros((n_walkers, ndim), dtype=float)
     for i, name in enumerate(PARAM_NAMES):
         lo, hi = PRIOR_BOUNDS[name]
-        p0[:, i] = np.clip(p0[:, i], lo, hi)
+        if name == "eta_TEP":
+            p0[:, i] = rng.uniform(0.02, min(1.95, hi - 0.02), size=n_walkers)
+        else:
+            step = perr0[i] if (perr0 is not None and perr0[i] > 0) else 1e-4 * (hi - lo)
+            p0[:, i] = np.clip(theta0[i] + rng.normal(0.0, 0.25 * step, size=n_walkers), lo + 1e-9, hi - 1e-9)
 
     sampler = emcee.EnsembleSampler(
         n_walkers, ndim, log_post,
@@ -190,10 +197,21 @@ def run_emcee(log_post, theta0, n_walkers, n_samples, n_burn, astrometry, spectr
     # Production
     sampler.run_mcmc(state, n_samples, progress=False)
 
-    samples = sampler.get_chain(discard=0, flat=True)
-    accept_rate = np.mean(sampler.acceptance_fraction)
+    chain = sampler.get_chain()  # (n_samples, n_walkers, ndim)
+    # Split-chain Gelman-Rubin R-hat diagnostic across walkers
+    half = n_samples // 2
+    subchains = np.concatenate([chain[:half], chain[half:2 * half]], axis=1)  # (half, 2*n_walkers, ndim)
+    chain_means = np.mean(subchains, axis=0)
+    chain_vars = np.var(subchains, axis=0, ddof=1)
+    W = np.mean(chain_vars, axis=0)
+    B = half * np.var(chain_means, axis=0, ddof=1)
+    var_hat = ((half - 1.0) / half) * W + (1.0 / half) * B
+    r_hat = np.sqrt(np.where(W > 0, var_hat / W, 1.0))
 
-    return samples, accept_rate
+    samples = sampler.get_chain(discard=0, flat=True)
+    accept_rate = float(np.mean(sampler.acceptance_fraction))
+
+    return samples, accept_rate, {name: float(val) for name, val in zip(PARAM_NAMES, r_hat)}
 
 
 # ============================================================
@@ -206,7 +224,7 @@ def compute_phantom_mass(theta, M_GR):
     eta=0 gives ratio=1 and M_phantom=0 identically.
     """
     M_BH = theta[0]  # M_g for this sample
-    eta = theta[11]
+    eta = theta[14]
     a = theta[2]
     e = theta[3]
     R0 = theta[1]
@@ -270,16 +288,10 @@ def main():
     if SIGMA_R0 <= 0:
         SIGMA_R0 = 60.0
 
-    # Initial point from TEP fit
-    theta0 = np.array([
-        tep_fit["best_fit"][f"{name} (M_sun)" if name == "M_BH" else
-                            f"{name} (pc)" if name == "R0" else
-                            f"{name} (arcsec)" if name in ["a", "x0", "y0"] else
-                            f"{name} (deg)" if name in ["i", "omega", "Omega"] else
-                            f"{name} (yr)" if name in ["T", "t_peri"] else
-                            name]["value"]
-        for name in PARAM_NAMES
-    ])
+    # Initial point and fitted uncertainties from 15-parameter TEP fit
+    theta0 = np.array([tep_fit["best_fit"][k]["value"] for k in PARAM_NAMES_TEP], dtype=float)
+    perr0 = np.array([tep_fit["best_fit"][k]["error"] for k in PARAM_NAMES_TEP], dtype=float)
+    r_hat_diag = {}
 
     is_synthetic = json.loads(astrometry_path.read_text()).get("is_synthetic", False)
     print_status(f"  Data: {'SYNTHETIC' if is_synthetic else 'REAL'}", "INFO")
@@ -302,17 +314,21 @@ def main():
         pass
 
     if use_emcee:
-        n_walkers = 24
+        n_walkers = 36
+        n_samples = 4000
+        n_burn = 1500
         print_status(f"--- Running emcee MCMC ---", "INFO")
         print_status(f"  Walkers: {n_walkers}", "INFO")
         print_status(f"  Samples: {n_samples}", "INFO")
         print_status(f"  Burn-in: {n_burn}", "INFO")
         print_status("")
 
-        samples, accept_rate = run_emcee(
-            log_posterior, theta0, n_walkers, n_samples, n_burn,
+        samples, accept_rate, r_hat_diag = run_emcee(
+            log_posterior, theta0, perr0, n_walkers, n_samples, n_burn,
             astrometry, spectroscopy,
         )
+        max_rhat = max(r_hat_diag.values())
+        print_status(f"  Split-chain max R-hat = {max_rhat:.4f} (eta_TEP R-hat = {r_hat_diag['eta_TEP']:.4f})", "INFO")
     else:
         print_status(f"--- Running Metropolis-Hastings MCMC ---", "INFO")
         print_status(f"  (emcee not available; using simple MH sampler)", "WARN")
@@ -348,7 +364,8 @@ def main():
         }
         unit = {"M_BH": "M_sun", "R0": "pc", "a": "arcsec", "e": "", "i": "deg",
                 "omega": "deg", "Omega": "deg", "T": "yr", "t_peri": "yr",
-                "x0": "arcsec", "y0": "arcsec", "eta_TEP": ""}[name]
+                "x0": "arcsec", "y0": "arcsec", "vx0": "arcsec/yr",
+                "vy0": "arcsec/yr", "v_rad0": "km/s", "eta_TEP": ""}[name]
         print_status(f"  {name:10s} = {median:12.4f} +{p84-median:8.4f} / -{median-p16:8.4f}  {unit}", "INFO")
 
     print_status("")
@@ -432,6 +449,7 @@ def main():
         "sampler": "emcee" if use_emcee else "metropolis-hastings",
         "n_samples": len(samples),
         "acceptance_rate": float(accept_rate),
+        "convergence_r_hat": r_hat_diag,
         "posterior_stats": posterior_stats,
         "phantom_mass_posterior": {
             "median": float(M_ph_median),

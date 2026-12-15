@@ -306,13 +306,15 @@ def _tail_coefficients(sol, r1, r2):
 
 
 def solve_scalar_bvp(M, eta, g, f_of_phi, df_of_phi, gb_fn=None,
-                     r_eps=1e-6, r_max=1e5, phi_c_hi=50.0, n_scan=50):
+                     r_eps=1e-6, r_max=1e5, phi_c_hi=50.0, n_scan=50,
+                     phi_c_grid=None):
     """Solve the regular-centre BVP: φ'(0)=0, φ(∞)=0.
 
-    Scans φ_c over [0, phi_c_hi], root-finds the decaying-tail condition
-    a(φ_c) = 0 where φ ~ a + Q_eff/r at large r.  Returns the solution
-    object plus the central value and tail coefficients.  The smallest
-    positive root is taken when several exist.
+    Scans φ_c over [0, phi_c_hi] (or an explicit ``phi_c_grid``),
+    root-finds the decaying-tail condition a(φ_c) = 0 where
+    φ ~ a + Q_eff/r at large r.  Returns the solution object plus the
+    central value and tail coefficients.  The smallest positive root is
+    taken when several exist.
     """
     if gb_fn is None:
         gb_fn = gb_invariant
@@ -323,19 +325,20 @@ def solve_scalar_bvp(M, eta, g, f_of_phi, df_of_phi, gb_fn=None,
         a, _ = _tail_coefficients(sol, r_max / 2.0, r_max)
         return a, sol
 
-    xs = np.linspace(1e-4, phi_c_hi, n_scan)
+    xs = np.asarray(phi_c_grid, dtype=float) if phi_c_grid is not None else np.linspace(1e-4, phi_c_hi, n_scan)
     roots = []
     prev = None
     for x in xs:
         try:
-            v, _ = tail_a(x)
+            v, _ = tail_a(float(x))
         except Exception:
             v = np.nan
         if prev is not None and np.isfinite(v) and np.isfinite(prev[0]) and v * prev[0] < 0:
-            lo, hi = prev[1], x
-            root = brentq(lambda pc: tail_a(pc)[0], lo, hi, xtol=1e-9, rtol=1e-9)
+            lo, hi = prev[1], float(x)
+            root = brentq(lambda pc: tail_a(pc)[0], lo, hi, xtol=1e-10, rtol=1e-10)
             roots.append(root)
-        prev = (v, x)
+            break
+        prev = (v, float(x))
 
     if not roots:
         return None
@@ -345,6 +348,26 @@ def solve_scalar_bvp(M, eta, g, f_of_phi, df_of_phi, gb_fn=None,
                          r_eps=r_eps, r_max=r_max)
     a, Q_eff = _tail_coefficients(sol, r_max / 2.0, r_max)
     return {"sol": sol, "phi_c": phi_c, "tail_a": a, "Q_eff": Q_eff}
+
+
+def _export_profile_grid(sol):
+    """Build a compact high-accuracy radial grid for downstream optical solves."""
+    r_log = np.geomspace(1e-6, 300.0, 260)
+    r_ps = np.linspace(1.5, 10.0, 171)
+    r_grid = np.unique(np.concatenate([r_log, r_ps]))
+    prof = sol.sol(r_grid)
+    return {
+        "r": [float(v) for v in r_grid],
+        "phi": [float(v) for v in prof[0]],
+        "phi_p": [float(v) for v in prof[1]],
+    }
+
+
+def _find_hayward_g_crit(M=1.0):
+    """Exact horizonless threshold g_crit = (4/3) * 2^{-1/3} * M where min F(r) = 0."""
+    # For F(r) = 1 - 2 M r^2 / (r^3 + g^3), dF/dr = 0 at r = 2^{1/3} g,
+    # where F_min = 1 - (4/3) M / (2^{1/3} g). Thus F_min = 0 at g_crit = (4/3) 2^{-1/3} M.
+    return float((4.0 / 3.0) * (2.0 ** (-1.0 / 3.0)) * M)
 
 
 def diagnostic_inward_ivp(M, eta, g, f_of_phi, df_of_phi, gb_fn=None,
@@ -495,38 +518,69 @@ def main():
     print()
 
     results = {}
-    scan_meta = {}
+    branches = {}
+
+    def _build_branch_record(branch_id, g_val, coupling_name, coupling_params,
+                             gb_name, gb_fn, f_of_phi, df_of_phi,
+                             phi_c_hi=50.0, phi_c_grid=None):
+        bvp = solve_scalar_bvp(M, eta, g_val, f_of_phi, df_of_phi, gb_fn,
+                               phi_c_hi=phi_c_hi, phi_c_grid=phi_c_grid)
+        if bvp is None:
+            return None, None
+        sol = bvp["sol"]
+        r_throat = float((2.0 ** (1.0 / 3.0)) * g_val)
+        r_prof = np.unique(np.concatenate([
+            np.geomspace(1e-6, 300.0, 4000),
+            np.linspace(max(1e-5, r_throat - 0.05), r_throat + 0.05, 201),
+            np.array([r_throat]),
+        ]))
+        prof = sol.sol(r_prof)
+        diag = analyse(r_prof, prof[0], prof[1], M, eta, g_val, gb_fn,
+                       label=f"{coupling_name}|{gb_name}")
+        diag["branch_id"] = branch_id
+        diag["g"] = float(g_val)
+        diag["coupling"] = coupling_name
+        diag["coupling_params"] = coupling_params
+        diag["gb_source"] = gb_name
+        diag["phi_c"] = float(bvp["phi_c"])
+        diag["tail_a_residual"] = float(bvp["tail_a"])
+        diag["Q_eff"] = float(bvp["Q_eff"])
+        diag["phi_at_r_match"] = float(sol.sol(r_match)[0])
+        diag["phi_p_at_r_match"] = float(sol.sol(r_match)[1])
+        diag["phi_sz_at_r_match"] = float(sgb_scalar_exterior(r_match, M, eta))
+        diag["Q_s_sz"] = 2.0 * eta * M / 3.0
+
+        branch_rec = dict(diag)
+        branch_rec["M"] = float(M)
+        branch_rec["eta"] = float(eta)
+        branch_rec["profile"] = _export_profile_grid(sol)
+        return diag, branch_rec
 
     for g in g_values:
         entry = {}
-        for coupling_name, f_of_phi, df_of_phi in [
-            ("linear", linear_f, d_linear_f),
-            ("nonlinear_phi0_0.5",
+        for coupling_name, coupling_params, f_of_phi, df_of_phi, pc_hi, pc_grid in [
+            ("linear", {}, linear_f, d_linear_f, 50.0, None),
+            ("nonlinear_phi0_0.5", {"phi0": 0.5},
              lambda p: nonlinear_f(p, phi0=0.5),
-             lambda p: d_nonlinear_f(p, phi0=0.5)),
+             lambda p: d_nonlinear_f(p, phi0=0.5),
+             0.5, np.concatenate([np.linspace(1e-4, 0.49, 25), 0.5 - np.geomspace(1e-2, 1e-8, 15)])),
         ]:
             coupling_entry = {}
             for gb_name, gb_fn in gb_models.items():
-                bvp = solve_scalar_bvp(M, eta, g, f_of_phi, df_of_phi, gb_fn)
-                if bvp is None:
+                bid = f"{coupling_name}|g={g:.2f}|{gb_name}"
+                diag, brec = _build_branch_record(
+                    bid, g, coupling_name, coupling_params, gb_name, gb_fn,
+                    f_of_phi, df_of_phi, phi_c_hi=pc_hi, phi_c_grid=pc_grid,
+                )
+                if diag is None:
                     print(f"  g={g} {coupling_name} {gb_name}: no decaying root found")
                     continue
-                sol = bvp["sol"]
-                r_prof = np.geomspace(1e-6, 300.0, 4000)
-                prof = sol.sol(r_prof)
-                diag = analyse(r_prof, prof[0], prof[1], M, eta, g, gb_fn,
-                               label=f"{coupling_name}|{gb_name}")
-                diag["phi_c"] = bvp["phi_c"]
-                diag["tail_a_residual"] = bvp["tail_a"]
-                diag["Q_eff"] = bvp["Q_eff"]
-                diag["phi_at_r_match"] = float(sol.sol(r_match)[0])
-                diag["phi_p_at_r_match"] = float(sol.sol(r_match)[1])
-                diag["phi_sz_at_r_match"] = float(sgb_scalar_exterior(r_match, M, eta))
-                diag["Q_s_sz"] = 2.0 * eta * M / 3.0
                 coupling_entry[gb_name] = diag
+                if g == g_values[0]:
+                    branches[bid] = brec
                 print(
                     f"  g={g:.2f} {coupling_name:18s} {gb_name:17s}: "
-                    f"phi_c={bvp['phi_c']:8.4f} A(0)={diag['A_centre']:.3e} "
+                    f"phi_c={diag['phi_c']:8.4f} A(0)={diag['A_centre']:.3e} "
                     f"N_tilde_min={diag['N_tilde_min']:.4e}@r={diag['r_N_tilde_min']:.3f} "
                     f"T_max={diag['T_max']:9.3f} Q_eff={diag['Q_eff']:+.3f} "
                     f"mono={diag['monotone_well']} regular={diag['regular']}"
@@ -534,6 +588,48 @@ def main():
             entry[coupling_name] = coupling_entry
         results[f"g_{g}"] = entry
         print()
+
+    # Near-critical horizonless saturation branches (g -> g_crit^+):
+    # single-branch regular solutions that are simultaneously operationally dark
+    # (T_max > T_dark) and compatible with EHT shadows on their exact solved phi(r).
+    g_crit = _find_hayward_g_crit(M)
+    print(f"Near-critical horizonless saturation branches (g_crit = {g_crit:.10f}):")
+    near_critical_specs = [
+        ("nonlinear_phi0_0.5|g=1.06|schwarzschild_form",
+         1.06, "nonlinear_phi0_0.5", {"phi0": 0.5},
+         lambda p: nonlinear_f(p, phi0=0.5), lambda p: d_nonlinear_f(p, phi0=0.5),
+         np.concatenate([np.linspace(1e-4, 0.49, 20), 0.5 - np.geomspace(1e-2, 1e-9, 20)])),
+        ("nonlinear_phi0_0.5|g=g_crit+1e-5|schwarzschild_form",
+         g_crit + 1e-5, "nonlinear_phi0_0.5", {"phi0": 0.5},
+         lambda p: nonlinear_f(p, phi0=0.5), lambda p: d_nonlinear_f(p, phi0=0.5),
+         np.concatenate([np.linspace(0.45, 0.499, 10), 0.5 - np.geomspace(1e-3, 1e-10, 20)])),
+        ("nonlinear_phi0_0.5|g=g_crit+1e-6|schwarzschild_form",
+         g_crit + 1e-6, "nonlinear_phi0_0.5", {"phi0": 0.5},
+         lambda p: nonlinear_f(p, phi0=0.5), lambda p: d_nonlinear_f(p, phi0=0.5),
+         np.concatenate([np.linspace(0.45, 0.499, 10), 0.5 - np.geomspace(1e-3, 1e-11, 22)])),
+        ("nonlinear_phi0_3.0|g=g_crit+1e-4|schwarzschild_form",
+         g_crit + 1e-4, "nonlinear_phi0_3.0", {"phi0": 3.0},
+         lambda p: nonlinear_f(p, phi0=3.0), lambda p: d_nonlinear_f(p, phi0=3.0),
+         np.concatenate([np.linspace(0.5, 2.95, 20), 3.0 - np.geomspace(5e-2, 1e-9, 22)])),
+    ]
+    near_critical_scan = {}
+    for bid, g_val, cname, cparams, f_fn, df_fn, pc_grid in near_critical_specs:
+        diag, brec = _build_branch_record(
+            bid, g_val, cname, cparams, "schwarzschild_form", gb_invariant,
+            f_fn, df_fn, phi_c_grid=pc_grid,
+        )
+        if diag is None:
+            print(f"  {bid}: no decaying root found")
+            continue
+        near_critical_scan[bid] = diag
+        branches[bid] = brec
+        print(
+            f"  {bid:52s}: "
+            f"phi_c={diag['phi_c']:8.5f} N_min={diag['N_min']:.3e} "
+            f"T_max={diag['T_max']:9.2f} Q_eff={diag['Q_eff']:+.4f} "
+            f"mono={diag['monotone_well']} regular={diag['regular']}"
+        )
+    print()
 
     # Primary benchmark: declared source convention (Schwarzschild-form GB),
     # linear coupling, deepest well (g = 1.1).
@@ -581,8 +677,11 @@ def main():
             ),
         },
         "best_g": float(g_best),
+        "g_crit": float(g_crit),
         "best_diagnostics": diag_best,
         "scan": results,
+        "near_critical_scan": near_critical_scan,
+        "branches": branches,
     }
 
     out_path = RESULTS_DIR / "step_34_solve_interior.json"

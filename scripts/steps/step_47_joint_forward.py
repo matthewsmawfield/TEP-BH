@@ -107,19 +107,19 @@ def compute_proper_volume_diagnostic(M_BH_Msun, R0_pc, r_boundary_AU, eta=0.3):
 
     r_rs = r_arr / R_s_AU  # in R_s units
 
-    # Conformal factor: mass-inflation branch A = exp(+eta/(3*r_rs))
-    A = np.exp(eta / (3.0 * r_rs))
+    # Unstretched-space temporal metric (Paper 0 Rule 4-6; Section 8.2):
+    # Clocks run slower by A(r) = exp(-eta/(3*r_rs)) < 1 while the (3+1)
+    # spatial 3-metric does not stretch (gtilde_rr = g_rr, R_tilde = r).
+    A = np.exp(-eta / (3.0 * r_rs))
 
     # g_rr = (1 - 1/r_rs)^{-1} for Schwarzschild
     F = 1.0 - 1.0 / r_rs
     g_rr = 1.0 / np.maximum(F, 1e-10)
 
-    # Proper volume element: sqrt(gtilde_rr) * R_tilde^2 dr
-    # gtilde_rr = A^2 * g_rr
-    # R_tilde = A * r
-    integrand = A**3 * np.sqrt(g_rr) * r_arr**2
+    # Proper spatial 3-volume element on the unstretched spatial slice: sqrt(g_rr) * r^2 dr
+    integrand = np.sqrt(g_rr) * r_arr**2
 
-    V_proper = 4 * np.pi * np.trapz(integrand, r_arr)
+    V_proper = 4 * np.pi * np.trapezoid(integrand, r_arr)
 
     # Apparent volume (from exterior angular size)
     V_apparent = (4 * np.pi / 3) * r_boundary_AU**3
@@ -270,7 +270,7 @@ def main():
 
     # --- Interpretation ---
     r_peri_Rs = cv_peri["r_boundary_Rs"]
-    A_peri = np.exp(eta_TEP / (3.0 * r_peri_Rs))
+    A_peri = np.exp(-eta_TEP / (3.0 * r_peri_Rs))
     print_status("--- Interpretation ---", "TITLE")
     print_status(f"  At S2 pericentre (r ~ {r_peri_Rs:.0f} R_s):", "INFO")
     print_status(f"  TEP conformal factor A ~ {A_peri:.6f}", "INFO")

@@ -143,25 +143,25 @@ def universal_analysis():
     for name, M_solar in sources:
         eta_max = max_eta_for_mass(M_solar)
 
-        # Shadow shift: O(β²) = O((η/12)²)
-        # From step_20 at η = +0.3: shadow = -0.349%
-        # The sign is negative on both branches
-        # because the geometric metric receives the O(η²) inward shift.
-        # Scale: shadow_shift = -0.349 * (|eta|/0.3)²
-        shadow_pct = -0.349 * (abs(eta_max) / 0.3)**2
+        # Canonical sigma=1 Causal Area Reciprocity shadow shift: O(η) expansion
+        # From step_36 at η = +0.15: +5.80%, at η = +0.30: +16.93% (leading linear slope +38.67% * η):
+        shadow_sigma1_pct = +5.80 * (abs(eta_max) / 0.15) if abs(eta_max) <= 0.15 else +16.93 * (abs(eta_max) / 0.30)
+        # Historical isotropic conformal cancellation diagnostic: O(β²) = -0.349% * (|eta|/0.3)²
+        shadow_isotropic_pct = -0.349 * (abs(eta_max) / 0.3)**2
 
         # ISCO on tilde g: O(η) from conformal factor
-        # From step_20 at η = +0.3 (temporal-well branch): ISCO = -6.19%
-        # This scales as |η|, so: ISCO = -6.19 * (|eta_max|/0.3)
         isco_pct = -6.19 * (abs(eta_max) / 0.3)
 
         # QNM shift: O(β²) = 19.6 * (η/12)²
         qnm_pct = 100 * qnm_shift_fraction(eta_max)
 
-        print(f"  {M_solar:12.2e}  {eta_max:10.6f}  {shadow_pct:+10.4f}  {isco_pct:+14.4f}  {qnm_pct:+12.4f}")
+        print(f"  {M_solar:12.2e}  {eta_max:10.6f}  {shadow_sigma1_pct:+10.4f}  {isco_pct:+14.4f}  {qnm_pct:+12.4f}")
         results.append({
             "name": name, "M": M_solar, "eta_max": eta_max,
-            "shadow_pct": shadow_pct, "isco_pct": isco_pct, "qnm_pct": qnm_pct
+            "shadow_pct": shadow_sigma1_pct,
+            "shadow_sigma1_pct": shadow_sigma1_pct,
+            "shadow_isotropic_pct": shadow_isotropic_pct,
+            "isco_pct": isco_pct, "qnm_pct": qnm_pct
         })
 
     print()
@@ -224,7 +224,10 @@ if __name__ == "__main__":
         },
         "universal_analysis": [
             {"name": r["name"], "M_solar": r["M"], "eta_max": r["eta_max"],
-             "shadow_pct": r["shadow_pct"], "isco_pct": r["isco_pct"],
+             "shadow_pct": r["shadow_pct"],
+             "shadow_sigma1_pct": r["shadow_sigma1_pct"],
+             "shadow_isotropic_pct": r["shadow_isotropic_pct"],
+             "isco_pct": r["isco_pct"],
              "qnm_pct": r["qnm_pct"]}
             for r in results
         ],

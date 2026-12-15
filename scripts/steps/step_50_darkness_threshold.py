@@ -156,28 +156,49 @@ def main():
           f"nominal (eps=1e-2, C_em=1e2): {T_dark_nominal:.2f}")
 
     # ------------------------------------------------------------------
-    # 2. Benchmark lapse minima (recomputed from step_34 BVP solver)
+    # 2. Benchmark lapse minima (loaded from step_34 provenance records)
     # ------------------------------------------------------------------
+    step34_path = RESULTS_DIR / "step_34_solve_interior.json"
+    if not step34_path.exists():
+        raise FileNotFoundError(
+            f"Missing {step34_path}: run step_34_solve_interior.py first."
+        )
+    with open(step34_path) as f:
+        step34_data = json.load(f)
+    s34_branches = step34_data.get("branches", {})
+
     benchmarks = {}
-    for gb_name, gb_fn in [("schwarzschild_form", gb_invariant),
-                           ("hayward_exact", gb_invariant_exact)]:
-        bvp = solve_scalar_bvp(M, eta, g_benchmark, linear_f, d_linear_f, gb_fn)
-        benchmarks[gb_name] = profile_and_diagnostics(bvp, g_benchmark, M)
-        benchmarks[gb_name]["phi_c"] = bvp["phi_c"]
-        benchmarks[gb_name]["Q_eff"] = bvp["Q_eff"]
+    key_map = [
+        ("schwarzschild_form", "linear|g=1.10|schwarzschild_form"),
+        ("hayward_exact", "linear|g=1.10|hayward_exact"),
+        ("nonlinear_phi0_0.5|g=1.10|schwarzschild_form", "nonlinear_phi0_0.5|g=1.10|schwarzschild_form"),
+        ("nonlinear_phi0_0.5|g=1.06|schwarzschild_form", "nonlinear_phi0_0.5|g=1.06|schwarzschild_form"),
+        ("nonlinear_phi0_0.5|g=g_crit+1e-5|schwarzschild_form", "nonlinear_phi0_0.5|g=g_crit+1e-5|schwarzschild_form"),
+        ("nonlinear_phi0_0.5|g=g_crit+1e-6|schwarzschild_form", "nonlinear_phi0_0.5|g=g_crit+1e-6|schwarzschild_form"),
+        ("nonlinear_phi0_3.0|g=g_crit+1e-4|schwarzschild_form", "nonlinear_phi0_3.0|g=g_crit+1e-4|schwarzschild_form"),
+    ]
+    for out_key, bid in key_map:
+        if bid not in s34_branches:
+            raise KeyError(f"Expected branch '{bid}' missing from step_34_solve_interior.json")
+        b = s34_branches[bid]
+        benchmarks[out_key] = {
+            "branch_id": bid,
+            "g": float(b["g"]),
+            "coupling": b["coupling"],
+            "gb_source": b["gb_source"],
+            "N_min": float(b["N_min"]),
+            "N_tilde_min": float(b["N_tilde_min"]),
+            "r_N_tilde_min": float(b["r_N_tilde_min"]),
+            "A_centre": float(b["A_centre"]),
+            "T_max": float(b["T_max"]),
+            "phi_c": float(b["phi_c"]),
+            "Q_eff": float(b["Q_eff"]),
+        }
 
-    # nonlinear saturating coupling, declared source convention
-    bvp_nl = solve_scalar_bvp(M, eta, g_benchmark,
-                              lambda p: nonlinear_f(p, phi0=0.5),
-                              lambda p: d_nonlinear_f(p, phi0=0.5),
-                              gb_invariant)
-    benchmarks["nonlinear_phi0_0.5|schwarzschild_form"] = profile_and_diagnostics(bvp_nl, g_benchmark, M)
-    benchmarks["nonlinear_phi0_0.5|schwarzschild_form"]["phi_c"] = bvp_nl["phi_c"]
-
-    print("\nBenchmark transfer factors (g = 1.1 M core, eta = +0.3):")
+    print("\nBenchmark transfer factors (loaded from step_34_solve_interior.json, eta = +0.3):")
     for name, b in benchmarks.items():
-        print(f"  {name:40s}: N_tilde_min={b['N_tilde_min']:.3e} at r={b['r_N_tilde_min']:.3f} M, "
-              f"T_max={b['T_max']:.3f}")
+        print(f"  {name:52s}: g={b['g']:.6f}, N_tilde_min={b['N_tilde_min']:.3e} at r={b['r_N_tilde_min']:.3f} M, "
+              f"T_max={b['T_max']:.2f}, Q_eff={b['Q_eff']:+.4f}")
 
     # ------------------------------------------------------------------
     # 3. Channel-by-channel comparison

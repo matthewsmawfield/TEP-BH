@@ -44,18 +44,18 @@
  A naive application of the scalar gradient $\phi'(r)$ directly into the standard GR Regge–Wheeler potential formula yields a term with dimensions $L^{-4}$ — inconsistent with the potential's $L^{-2}$ dimensions. The correct approach requires deriving the axial perturbation equation from the second variation of the sGB action on the corrected background. In modified gravity, the axial perturbation equation generally cannot be obtained merely by inserting the modified background functions into a GR potential formula; the modified field equations contribute directly to the quadratic perturbation operator.
 </p>
 <p>
- The dominant effect on the QNM spectrum comes from the would-be horizon shift: $r_H \to 2M(1 - 19.6\,\beta^2)$ shifts $F$ and hence the entire potential. The would-be horizon scale change $r_H \to 2M(1 - 19.6\,\beta^2)$ gives an $\mathcal{O}(\beta^2) \sim \mathcal{O}(10^{-3})$ QNM modification at $\eta = +0.3$ (with $\beta = \eta/12$); the coefficient and sign are not determined by the would-be horizon shift alone. A precise value requires a coupled spectral solver on the corrected background, with the perturbation equations derived from the second variation of the action and validated against published nonperturbative sGB QNM spectra (Witek et al. 2019; Blazquez-Calzadilla et al. 2020; Chen et al. 2024). The structural prediction (scalar-led channel, broken isospectrality at $\mathcal{O}(\eta^2)$) follows from the coupling structure; the sign of the QNM shift is not determined by the would-be horizon shift alone. The deep-transit ringdown structure on the horizonless temporal well is analysed in Section 7.3.
+ The dominant effect on the QNM spectrum comes from the would-be horizon shift: $r_H \to 2M(1 - 19.6\,\beta^2)$ shifts $F$ and hence the entire potential. The would-be horizon scale change $r_H \to 2M(1 - 19.6\,\beta^2)$ gives an $\mathcal{O}(\beta^2) \sim \mathcal{O}(10^{-3})$ QNM modification at $\eta = +0.3$ (with $\beta = \eta/12$); the coefficient and sign are not determined by the would-be horizon shift alone. A precise value requires a coupled spectral solver on the corrected background, with the perturbation equations derived from the second variation of the action and validated against published nonperturbative sGB QNM spectra (Witek et al. 2019; Blázquez-Salcedo et al. 2020; Chen et al. 2024). The structural prediction (scalar-led channel, broken isospectrality at $\mathcal{O}(\eta^2)$) follows from the coupling structure; the sign of the QNM shift is not determined by the would-be horizon shift alone. The deep-transit ringdown structure on the horizonless temporal well is analysed in Section 7.3.
 </p>
 
-<h2>L.3 Photon Sphere and Shadow (Null Geodesics on $g^{\rm sGB}$)</h2>
+<h2>L.3 Photon Sphere and Shadow (Canonical $\sigma=1$ Reciprocal Optics vs. Isotropic Benchmark)</h2>
 <p>
  For null geodesics on $ds^2 = -f\,dt^2 + g\,dr^2 + h\,d\Omega^2$, the impact parameter at a circular null orbit is $b^2 = h/f$. The photon sphere is at the minimum of $b^2(r)$, and the shadow radius is $b_{\rm ph} = \sqrt{h/f}$ at that minimum.
 </p>
 <p>
- For the geometric metric $g^{\rm sGB}$: $f = F(1 + \beta^2 h_2)$, $h = r^2$. The minimum of $b^2 = r^2/[F(1 + \beta^2 h_2)]$ gives $r_{\rm ph} = 2.9775M$ and $b_{\rm ph} = 5.178M$ at $\eta = +0.3$, a $-0.35\%$ deviation from Schwarzschild ($b = 5.196M$).
+ For the geometric metric $g^{\rm sGB}$: $f = F(1 + \beta^2 h_2)$, $h = r^2$. The minimum of $b^2 = r^2/[F(1 + \beta^2 h_2)]$ gives $r_{\rm ph} = 2.9775M$ and $b_{\rm ph} = 5.178M$ at $\eta = +0.3$, a $-0.35\%$ $\mathcal{O}(\eta^2)$ deviation from Schwarzschild ($b = 5.196M$).
 </p>
 <p>
- For the matter metric $\tilde g = A^2 g^{\rm sGB}$: $f_{\tilde{}} = A^2 f$, $h_{\tilde{}} = A^2 r^2$, so $b^2 = h_{\tilde{}}/f_{\tilde{}} = r^2/f = r^2/[F(1 + \beta^2 h_2)]$ — identical to $g^{\rm sGB}$. The conformal factor $A^2$ cancels exactly. This is conformal invariance of null geodesics: the photon sphere and shadow are the same on $g^{\rm sGB}$ and $\tilde g$. The shadow deviation is $\mathcal{O}(\eta^2)$, determined solely by the metric perturbation.
+ Under Paper 0's canonical $\sigma=1$ Causal Area Reciprocity matter metric ($\tilde g_{tt} = -A_{\rm loc}^2 f = -e^{-2\phi}f$, $\tilde g_{\phi\phi} = A_{\rm loc}^{-2}r^2 = e^{+2\phi}r^2$ at fixed epoch; Section 8.2), $\tilde h/\tilde f = e^{+4\phi(r)}r^2/[F(1 + \beta^2 h_2)]$. Rather than cancelling, the conformal factor lowers the effective optical potential $\tilde V_{\rm eff}^{(\sigma=1)} = e^{-4\phi(r)}f/r^2$ at $\mathcal{O}(\eta)$, expanding the critical impact parameter and shadow radius to $\tilde b_c = 5.497M$ ($+5.80\%$ phantom mass) at $\eta = +0.15$ and $+16.93\%$ at $\eta = +0.30$ — matching the positive EHT visibility-domain shadow offset ($\delta_{\rm shadow} = +6.75\%$, Section 9.4). By contrast, on the historical isotropic conformal benchmark ($\tilde g_{\mu\nu} = A^2 g^{\rm sGB}_{\mu\nu}$, $\sigma=-1$), $A^2$ cancels out of $\tilde h/\tilde f = r^2/f$, leaving only the $-0.35\%$ $\mathcal{O}(\eta^2)$ geometric shift.
 </p>
 
 <h2>L.4 ISCO (Timelike Geodesics on $\tilde g$)</h2>
@@ -73,39 +73,39 @@
  and the specific energy is $E^2 = f(1 + L^2/h)$. The ISCO is at the minimum of $L^2(r)$ (marginally stable orbit).
 </p>
 <p>
- For the geometric metric $g^{\rm sGB}$ ($h = r^2$): $L^2 = f' r^4 / (f \cdot 2r - f' r^2)$. The minimum gives $r_{\rm ISCO} = 5.970M$ at $\eta = +0.3$, a $-0.50\%$ deviation. This is an $\mathcal{O}(\eta^2)$ effect from the metric perturbation alone.
+ For the geometric metric $g^{\rm sGB}$ ($h = r^2$): $L^2 = f' r^4 / (f \cdot 2r - f' r^2)$. The minimum gives $r_{\rm ISCO} = 5.970M$ at $\eta = +0.3$, a $-0.50\%$ $\mathcal{O}(\eta^2)$ deviation.
 </p>
 <p>
- For the matter metric $\tilde g = A^2 g^{\rm sGB}$ ($h = A^2 r^2$): the angular component now includes the conformal factor. The derivative $h' = 2A^2 r + 2A^2 r \cdot (-\phi') r = A^2(2r - 2r^2\phi')$ introduces $\phi'$ at $\mathcal{O}(\eta)$, which does not cancel. The minimum of $L^2(r)$ gives $r_{\rm ISCO} = 5.628M$ at $\eta = +0.3$, a $-6.19\%$ deviation. This is an $\mathcal{O}(\eta)$ effect: the conformal factor $A = e^{-\phi} &lt; 1$ contracts the effective areal radius $\tilde R = A \cdot r$, pulling the ISCO inward.
+ On the matter metric $\tilde g$, the lapse $\tilde f = e^{-2\phi}f$ and angular metric $\tilde h = e^{+2\sigma\phi}r^2$ introduce $\phi'(r)$ directly at $\mathcal{O}(\eta)$: on the isotropic benchmark ($\sigma=-1$, $\tilde h = e^{-2\phi}r^2$) the minimum of $L^2(r)$ gives $r_{\rm ISCO} = 5.628M$ ($-6.19\%$ at $\eta=+0.3$), while on canonical $\sigma=1$ ($\tilde h = e^{+2\phi}r^2$) both massive circular orbits and photon-sphere impact parameters experience $\mathcal{O}(\eta)$ refraction from the same temporal-well profile $\phi(r)$.
 </p>
 
-<h2>L.5 Coupling-Order Difference in the sGB Benchmark</h2>
+<h2>L.5 Observable Scaling in the sGB Benchmark</h2>
 <p>
- The key result is the coupling-order difference between the shadow and the matter-metric ISCO. Under fixed-ADM mass normalization ($M_{\rm ADM} = M$ held fixed; the would-be horizon shifts to $r_H = 2M(1 - 19.6\,\beta^2)$), both shifts are inward — the conformal contraction pulls massive orbits inward at $\mathcal{O}(\eta)$ while the geometric metric receives only an $\mathcal{O}(\eta^2)$ inward shift. The ISCO shift is $\sim 18\times$ larger in magnitude:
+ Under fixed-ADM mass normalization ($M_{\rm ADM} = M$ held fixed; would-be horizon scale $r_H = 2M(1 - 19.6\,\beta^2)$), canonical $\sigma=1$ Causal Area Reciprocity unifies optical and dynamical scaling at $\mathcal{O}(\eta)$ while tensor ringdown scales at $\mathcal{O}(\eta^2)$:
 </p>
 
 <div class="equation">
  \begin{equation} \label{eq:appL_5}
- \frac{\delta b}{b}\bigg|_{\rm shadow} = -0.35\% \quad (\mathcal{O}(\eta^2), \text{ photons on } g^{\rm sGB} = \tilde g),
+ \frac{\delta b}{b}\bigg|_{\rm shadow}^{(\sigma=1)} = +16.93\% \;\; (+5.80\% \text{ at }\eta=+0.15) \quad (\mathcal{O}(\eta), \text{ reciprocal } \tilde g;\; -0.35\% \text{ at }\mathcal{O}(\eta^2)\text{ on isotropic benchmark}),
 \end{equation}
 </div>
 
 <div class="equation">
  \begin{equation} \label{eq:appL_6}
- \frac{\delta r_{\rm ISCO}}{r_{\rm ISCO}}\bigg|_{\tilde g} = -6.19\% \quad (\mathcal{O}(\eta), \text{ massive particles on } \tilde g).
+ \frac{\delta r_{\rm ISCO}}{r_{\rm ISCO}}\bigg|_{\tilde g} = \mathcal{O}(\eta) \;\; (-6.19\% \text{ isotropic benchmark at }\eta=+0.30).
 \end{equation}
 </div>
 
 <p>
- The coupling-order difference is a mathematical property of the perturbative sGB calculation (Section 6.2), not an indication of fractured metric structure. Matter, photons, and clocks all propagate universally on the single causal matter metric, $\tilde g_{\mu\nu}$. The $\sim 18\times$ coupling-order ratio arises purely from the geometry of the paths: because null geodesics ($d\tilde s^2 = 0$) are conformally invariant, the temporal scaling $A^2(\phi)$ divides out exactly, making the shadow sensitive only to the underlying backreacted geometry at $\mathcal{O}(\eta^2)$. Conversely, massive particles travel on timelike geodesics ($d\tilde s^2 &lt; 0$) and therefore feel the conformal factor $A = e^{-\phi} &lt; 1$ directly, shifting the ISCO at $\mathcal{O}(\eta)$. Both effects are complementary projections of the same unified temporal well. The matter-metric ISCO shift is an order of magnitude larger than the shadow shift ($-6.19\%$ vs $-0.35\%$) because the conformal factor contributes at $\mathcal{O}(\eta)$, not $\mathcal{O}(\eta^2)$. The would-be horizon shift $r_H = 2M(1 - 19.6\,\beta^2)$ is the sGB perturbative signature: the temporal field backreacts on the geometry through the sGB coupling, contracting the horizon of the horizon-bearing branch. The Temporal Horizon is observer-dependent and operational — a distant observer (fast clock) sees the accessibility boundary far from the centre; a deeper observer (stronger conformal field, smaller $A$) sees less redshift to any given emitter, and the practical observability boundary moves inward.
+ Matter, photons, and clocks propagate universally on the single causal matter metric $\tilde g_{\mu\nu}$, whereas gravitational-wave ringdown modes propagate on the geometric sector ($\mathcal{O}(\eta^2)$ shift in the horizon-bearing perturbative benchmark). Under canonical $\sigma=1$ Causal Area Reciprocity, reciprocal spatial rulers $\tilde\gamma_{ij} = A_{\rm loc}^{-2}\gamma_{ij}$ ensure that null impact parameters respond to $\phi(r)$ at $\mathcal{O}(\eta)$ with positive phantom mass (matching galactic and cluster lensing across Papers 4, 18, and 19), while tensor QNM shifts remain suppressed at $\mathcal{O}(\eta^2)$ — naturally reconciling positive EHT shadow sizes with stringent LVK ringdown consistency (GW250114). The Temporal Horizon remains observer-dependent and operational: a distant observer measures an accessibility boundary set by $\mathcal{Z}_{\max} = N_o/N_{\min}$, whereas a deeper observer experiences smaller differential redshift.
 </p>
 <p>
- The scaling with $\eta$ is:
+ The scaling with $\eta$ on canonical $\sigma=1$ is:
 </p>
 <ul>
- <li>Shadow: $\delta b/b \propto \eta^2$ (geometric metric only, conformal factor cancels)</li>
- <li>ISCO on $g^{\rm sGB}$: $\delta r/r \propto \eta^2$ (geometric metric only)</li>
- <li>ISCO on $\tilde g$: $\delta r/r \propto \eta$ (conformal factor dominates)</li>
+ <li>Shadow on canonical $\sigma=1$ $\tilde g$: $\delta b/b \propto +\eta$ (positive phantom mass; $\propto -\eta^2$ only on the retired isotropic benchmark)</li>
+ <li>QNM / geometric horizon scale on $g^{\rm sGB}$: $\delta \omega/\omega \propto \eta^2$</li>
+ <li>ISCO on $\tilde g$: $\delta r/r \propto \eta$</li>
 </ul>
 <p>
- All numbers are computed at $\eta = +0.3$ in the perturbative regime — the interior-regularity floor of Section 4. For a fixed action constant $\alpha_{\rm GB}$, $\eta(M) = 3\alpha_{\rm GB}/M^2$ is mass-dependent; the observational bound $\alpha_{\rm GB} &lt; 2.9$ km$^2$ gives $|\eta| &lt; 0.12$ for $M = 10\,M_\odot$, so the benchmark functions as a branch parameter rather than a universal constant. Within a fixed-$\alpha_{\rm GB}$ bound, the largest shifts are for $M = 10\,M_\odot$: shadow $-0.007\%$, ISCO $-0.78\%$. The computation uses the Sotiriou &amp; Zhou (2014) exact $\mathcal{O}(\beta^2)$ metric perturbations and the analytic sGB scalar profile, with no free parameters. </p>
+ All benchmark figures are evaluated at $\eta = +0.15$ to $+0.30$ using the Sotiriou &amp; Zhou (2014) exact $\mathcal{O}(\beta^2)$ metric perturbations and analytic sGB scalar profile with zero additional free parameters; for a fixed action constant $\alpha_{\rm GB} &lt; 2.9$ km$^2$, $|\eta(10\,M_\odot)| &lt; 0.133$ yields a canonical $\sigma=1$ shadow expansion up to $+5.1\%$ alongside $\mathcal{O}(10^{-4})$ tensor QNM shifts. </p>

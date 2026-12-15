@@ -1,9 +1,9 @@
 {
-  "version": "0.4",
+  "version": "0.5",
   "codename": "Bahrain",
   "description": "Paper 28: Temporal Equivalence Principle: Black Holes and the Temporal Horizon",
-  "date": "2026-10-17",
+  "date": "2026-12-15",
   "paper": "28",
   "doi": "10.5281/zenodo.21677826",
-  "previous_version": "0.3"
+  "previous_version": "0.4"
 }

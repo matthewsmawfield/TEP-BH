@@ -72,3 +72,6 @@ plan[0-9]*
 # OS files
 .DS_Store
 manuscripts/
+
+# Cleanup / hygiene rules
+.venv*/

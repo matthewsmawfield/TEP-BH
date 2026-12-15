@@ -1,91 +1,248 @@
 {
   "best_fit": {
     "M_BH (M_sun)": {
-      "error": 65637.42208529986,
-      "value": 4311232.358899671
+      "error": 126905.18293796916,
+      "value": 4329997.808158057
     },
     "Omega (deg)": {
-      "error": 0.516882786276356,
-      "value": 226.83293126907594
+      "error": 1.3048377665235282,
+      "value": 227.02322885751815
     },
     "R0 (pc)": {
-      "error": 54.622627552207284,
-      "value": 8317.089984534914
+      "error": 57.251119159573896,
+      "value": 8320.000076999548
     },
     "T (yr)": {
-      "error": 0.01886953905412272,
-      "value": 16.094168357587094
+      "error": 0.03148026480729999,
+      "value": 16.113650441677585
     },
     "a (arcsec)": {
-      "error": 0.0012043773964612462,
-      "value": 0.12816046354248184
+      "error": 0.0026502814678650674,
+      "value": 0.12813889149286325
     },
     "e": {
-      "error": 0.002210461087247443,
-      "value": 0.8909959114980902
+      "error": 0.005060592287527198,
+      "value": 0.888339009276982
     },
     "eta_TEP": {
-      "error": 0.7570566784035618,
-      "value": 0.9999999999995881
+      "error": 2.0,
+      "value": 2.504030491257917e-12
     },
     "i (deg)": {
-      "error": 0.40321966412556637,
-      "value": 133.65127075053505
+      "error": 0.7940727480301986,
+      "value": 133.74290163681067
     },
     "omega (deg)": {
-      "error": 0.5184800508341332,
-      "value": 65.62544129993225
+      "error": 1.297571328797946,
+      "value": 65.83343506422827
     },
     "t_peri (yr)": {
-      "error": 0.005242889833537206,
-      "value": 2002.3343614973392
+      "error": 0.005970207491545024,
+      "value": 2002.3308206749816
+    },
+    "v_rad0 (km/s)": {
+      "error": 31.24871765775753,
+      "value": 13.767206597769508
+    },
+    "vx0 (arcsec/yr)": {
+      "error": 7.090748773893457e-05,
+      "value": 1.1786886757615152e-05
+    },
+    "vy0 (arcsec/yr)": {
+      "error": 4.967244489607295e-05,
+      "value": 0.00012083685184295154
     },
     "x0 (arcsec)": {
-      "error": 0.0006215706174499766,
-      "value": -0.003058675150054499
+      "error": 0.0012627043837238913,
+      "value": -0.002752211101597352
     },
     "y0 (arcsec)": {
-      "error": 0.0001983247857903559,
-      "value": 0.0010729699365178034
+      "error": 0.00022115828335261725,
+      "value": 0.001109278502867764
     }
   },
-  "chi2": 300.6550627467076,
-  "chi2_reduced": 0.9337113749897751,
+  "chi2": 291.3502844499173,
+  "chi2_reduced": 0.9133237757050698,
   "comparison": {
-    "AIC_GR": 326.171075853439,
-    "AIC_TEP": 324.6550627467076,
-    "BIC_GR": 368.0936267761827,
-    "BIC_TEP": 370.388754662428,
-    "bayes_factor": 0.317409054842455,
-    "chi2_GR": 304.171075853439,
-    "chi2_TEP": 300.6550627467076,
-    "delta_AIC": -1.5160131067314069,
-    "delta_BIC": 2.295127886245325,
-    "delta_chi2": 3.516013106731407,
-    "locked_eta_0p30_zero_extra_params": {
-      "bayes_factor_vs_GR": 1.6407352886756912,
-      "chi2_TEP_locked": 303.1807868772146,
-      "delta_BIC_vs_GR": -0.9902889762244058,
-      "delta_chi2_vs_GR": 0.9902889762244058,
+    "AIC_GR": 319.35028446220736,
+    "AIC_TEP": 321.3502844499173,
+    "BIC_GR": 372.70625836388115,
+    "BIC_TEP": 378.5173993445678,
+    "bayes_factor": 0.05471756585269846,
+    "chi2_GR": 291.35028446220736,
+    "chi2_TEP": 291.3502844499173,
+    "delta_AIC": 1.9999999877099413,
+    "delta_BIC": 5.811140980686673,
+    "delta_chi2": 1.229005874847644e-08,
+    "locked_eta_0p30_equal_params": {
+      "bayes_factor_vs_GR": 0.8650594683016424,
+      "chi2_TEP_locked": 291.6401985120708,
+      "consistent_within_1sigma": true,
+      "delta_BIC_vs_GR": 0.28991404986345515,
+      "delta_chi2_vs_GR": -0.28991404986345515,
       "eta_TEP": 0.3,
-      "n_params": 11,
-      "tep_favoured_over_gr": true
+      "n_params": 14,
+      "sigma_vs_GR": 0.5384366721012371
     },
-    "n_params_GR": 11,
-    "n_params_TEP": 12
+    "n_params_GR": 14,
+    "n_params_TEP": 15,
+    "profile_likelihood_eta_scan": {
+      "delta_chi2": [
+        0.0,
+        0.09580629972714405,
+        0.19244511460351532,
+        0.28991403015731976,
+        0.3882106554193001,
+        0.48733260334006445,
+        0.5872775049178358,
+        0.6880429932238599,
+        0.7896267024517556,
+        0.892026281388894,
+        0.9952393840405875,
+        1.0992636637741953,
+        1.2040967975711396,
+        1.3097364472522486,
+        1.4161803040151426,
+        1.5234260481549882,
+        1.6314713723547811,
+        1.7403139863557158,
+        1.8499515855358482,
+        1.9603818909683923,
+        2.0716026213362966,
+        2.183611508557192,
+        2.2964062814846216,
+        2.40998468501391,
+        2.5243444596716245,
+        2.6394833681250702,
+        2.755399168439908,
+        2.872089626028469,
+        2.9895525178790763,
+        3.1077856195450977,
+        3.2267867190573725,
+        3.346553614328627,
+        3.467084102373974,
+        3.5883759919174736,
+        3.7104270893463536,
+        3.8332352208979046,
+        3.9567982113298967,
+        4.081113889817345,
+        4.206180099870835,
+        4.331994676648719,
+        4.458555481657754,
+        4.585860366266786,
+        4.713907196064497,
+        4.842693837825777,
+        4.9722181781161225,
+        5.102478090454042,
+        5.233471461960676,
+        5.365196194554244,
+        5.497650187338309,
+        5.630831341008786,
+        5.764737581645704
+      ],
+      "eta_grid": [
+        0.0,
+        0.1,
+        0.2,
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.6000000000000001,
+        0.7000000000000001,
+        0.8,
+        0.9,
+        1.0,
+        1.1,
+        1.2000000000000002,
+        1.3,
+        1.4000000000000001,
+        1.5,
+        1.6,
+        1.7000000000000002,
+        1.8,
+        1.9000000000000001,
+        2.0,
+        2.1,
+        2.2,
+        2.3000000000000003,
+        2.4000000000000004,
+        2.5,
+        2.6,
+        2.7,
+        2.8000000000000003,
+        2.9000000000000004,
+        3.0,
+        3.1,
+        3.2,
+        3.3000000000000003,
+        3.4000000000000004,
+        3.5,
+        3.6,
+        3.7,
+        3.8000000000000003,
+        3.9000000000000004,
+        4.0,
+        4.1000000000000005,
+        4.2,
+        4.3,
+        4.4,
+        4.5,
+        4.6000000000000005,
+        4.7,
+        4.800000000000001,
+        4.9,
+        5.0
+      ],
+      "eta_upper_68cl": 1.0045764469329697,
+      "eta_upper_95cl": 3.506688717287596
+    }
   },
-  "description": "TEP transfer-function fit to S-star data",
-  "dof": 322,
+  "description": "15-parameter TEP transfer-function fit to S2 data on the complete 14-parameter relativistic + reference-frame baseline",
+  "dof": 319,
+  "include_transverse_doppler": true,
+  "injection_recovery_validation": {
+    "ablation_omitting_transverse_doppler_on_gr": {
+      "eta_injected": 0.0,
+      "eta_spurious_recovered": 1.499845515306044,
+      "fails_null_control_as_expected": true,
+      "note": "Omitting special-relativistic transverse Doppler v^2/(2c) manufactures a large spurious eta_TEP on pure GR data."
+    },
+    "synthetic_gr_eta_0p00": {
+      "abs_error": 4.931785630154086e-11,
+      "eta_injected": 0.0,
+      "eta_recovered": 4.931785630154086e-11,
+      "passed": true
+    },
+    "synthetic_tep_eta_0p30": {
+      "abs_error": 2.0722312754628547e-13,
+      "eta_injected": 0.3,
+      "eta_recovered": 0.29999999999979277,
+      "passed": true
+    },
+    "synthetic_tep_eta_0p50": {
+      "abs_error": 3.4178215813085444e-13,
+      "eta_injected": 0.5,
+      "eta_recovered": 0.4999999999996582,
+      "passed": true
+    }
+  },
+  "interpretation": "On the complete 14-parameter relativistic + reference-frame baseline (chi2_GR = 291.35, dof = 320), S2 is statistically indistinguishable from GR at the locked Section-4 interior-regularity benchmark eta = 0.30 (chi2_TEP = 291.64, Delta chi2 = -0.29, B = 0.87), with free eta_TEP = 0.00 and 68%/95% CL upper bounds eta_TEP < 1.00 / < 3.51. S2 therefore serves honestly as a passing weak-field GR-consistency gate rather than a discovery channel.",
   "is_synthetic_data": false,
   "phantom_mass": {
-    "M_GR_Msun": 4296695.435596956,
-    "M_TEP_Msun": 4295126.24252118,
-    "M_phantom_Msun": 1569.1930757761002,
-    "M_phantom_fraction": 0.0003652092868337284,
-    "eta_TEP": 0.9999999999995881,
-    "eta_TEP_err": 0.7570566784035618
+    "M_GR_Msun": 4330000.996525124,
+    "M_TEP_Msun": 4330000.996525129,
+    "M_phantom_Msun": -5.587935447692871e-09,
+    "M_phantom_fraction": -1.290515972670042e-15,
+    "channel_note": "Keplerian timing-only mass bias on S2 (slow clocks alone, S_a_conformal = 1) yields ratio = exp(-2*eta/(3*r_peri_rs)) < 1 (~ -1.4e-4 at eta=0.30), matching Steps 45/47/49 and Section 8.2; positive optical phantom mass (+5.80% to +7.28%) arises in the horizon-scale null-geodesic channel (Steps 36 and 39).",
+    "eta_TEP": 2.504030491257917e-12,
+    "eta_TEP_err": 2.0,
+    "eta_upper_68cl": 1.0045764469329697,
+    "eta_upper_95cl": 3.506688717287596,
+    "orbital_timing_M_phantom_fraction_at_locked_0p30": -0.0001436253763331674,
+    "orbital_timing_clock_only_ratio_at_locked_0p30": 0.9998563952489533
   },
+  "reference_epoch_yr": 2009.0,
   "status": "success",
   "step": "step_46_tep_transfer",
-  "timestamp": "2026-10-15T23:33:57.576471"
+  "timestamp": "2026-12-13T22:27:04.564470"
 }

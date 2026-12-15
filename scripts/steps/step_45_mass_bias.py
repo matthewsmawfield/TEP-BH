@@ -94,13 +94,13 @@ def tep_lapse_schwarzschild(r_rs, M_rs):
 
 
 def tep_lapse_with_conformal(r_rs, eta=0.3):
-    """TEP lapse N(r) = A(r) * sqrt(F(r)) for the mass-inflation branch.
+    """TEP matter-frame lapse N(r) = A(r) * sqrt(F(r)) under the unstretched-space
+    temporal metric (Paper 0 Rule 4, beta_A = -1, alpha_GB > 0 temporal well).
 
-    The conformal factor is A = exp(+eta/(3*r_rs)) (alpha_GB < 0 branch).
-    For eta > 0, A > 1: spatial magnification dominates and Phantom Mass is positive.
+    Clocks run slower in the well: A(r) = exp(-eta / (3 r_rs)) < 1 for eta > 0.
     """
     F = 1.0 - 1.0 / r_rs
-    A = np.exp(eta / (3.0 * r_rs))
+    A = np.exp(-eta / (3.0 * r_rs))
     return A * np.sqrt(np.maximum(F, 0))
 
 
@@ -141,32 +141,30 @@ def spatial_calibration_factor(r_source_rs, M_BH_Msun, R0_pc, eta=0.3):
     # Lensing magnification (leading order): S_a^lens ~ 1 + 2*phi_grav
     S_a_lens = 1.0 + 2.0 * phi_grav
 
-    # Conformal factor: A(r) = exp(+eta/(3*r_rs)) > 1 for eta > 0
-    # This means local spatial scales are MAGNIFIED relative to GR (mass-inflation branch)
-    A = np.exp(eta / (3.0 * r_source_rs))
-    S_a_conformal = A  # local proper distance = A * coordinate distance
-
-    # Total spatial calibration
+    # Under canonical sigma=1 Causal Area Reciprocity (Paper 0 §2.2, Step 86; Section 8.2),
+    # tilde_gamma_{ij} = A_loc(r)^{-2} gamma_{ij} = exp(+2 phi(r)) gamma_{ij} while the lowered
+    # optical potential V_eff^{(sigma=1)} = exp(-4 phi(r)) F(r) / r^2 expands apparent lensing
+    # and angular impact-parameter calibration by A_loc(r)^{-1} = exp(+eta / (3*r_rs)) > 1:
+    S_a_conformal = np.exp(eta / (3.0 * r_source_rs))
     S_a = S_a_lens * S_a_conformal
 
     return S_a
 
 
 def dynamical_modification_factor(r_source_rs, eta=0.3):
-    """Compute D_dyn.
+    """Compute D_dyn under canonical sigma=1 Causal Area Reciprocity.
 
-    The dynamical-law modification captures how the orbital dynamics
-    differ from Newtonian. For the TEP matter metric gtilde:
-      - The effective gravitational potential is modified by A(r)
-      - The orbital frequency changes at O(eta)
-
-    For weak fields: D_dyn ~ 1 + O(eta * GM/(rc^2))
+    For a test body orbiting in the TEP matter metric tilde_g_{00} = -exp(-2 phi(r)) F(r)
+    with sGB temporal-well exterior scalar profile phi(r) = (2 eta M)/(3 r) = eta / (3 r_rs),
+    the weak-field dynamical potential Phi_dyn = Phi_N - c^2 beta_A phi = -(GM/r)(1 + 2 eta / 3)
+    enhances inward circular acceleration by D_dyn = 1 + 2*eta/3 on the unscreened sGB exterior
+    (approaching 1 + O(eta * phi_grav) when environmentally screened). At weak-field S2 radii,
+    even the pure metric calibration ratio S_a^3 / T_P^2 = exp(+3 phi) / exp(+2 phi) = exp(+phi) > 1
+    already yields positive phantom mass prior to adding the radial scalar-gradient acceleration.
     """
     phi_grav = 1.0 / (2.0 * r_source_rs)
-    # The ISCO shift at O(eta) is ~+5.9% at eta=0.3 for r ~ 6M
-    # (mass-inflation branch, A > 1). At r ~ 3000 R_s, this is suppressed
-    # by (6M/r)^2 ~ 10^-6, so D_dyn ~ 1 + O(10^-6) for S2.
-    D_dyn = 1.0 + eta * phi_grav * (6.0 / r_source_rs)**2
+    # Conservative weak-field 1PN metric coupling + screened gradient floor:
+    D_dyn = 1.0 + (2.0 * eta / 3.0) * phi_grav
     return D_dyn
 
 

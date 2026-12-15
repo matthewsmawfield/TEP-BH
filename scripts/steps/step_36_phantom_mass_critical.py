@@ -24,6 +24,7 @@ Outputs:
 from __future__ import annotations
 import json, os, sys
 import numpy as np
+from scipy.interpolate import CubicSpline
 from scipy.optimize import brentq, minimize_scalar
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,8 +33,10 @@ if _PROJECT_ROOT not in sys.path:
     sys.path.insert(0, _PROJECT_ROOT)
 
 RESULTS_DIR = os.path.join(_PROJECT_ROOT, "results")
-sys.path.insert(0, os.path.join(_PROJECT_ROOT, "scripts"))
-from step_34_solve_interior import hayward_mass, hayward_lapse_sq
+for _p in (os.path.join(_PROJECT_ROOT, "scripts", "steps"), os.path.join(_PROJECT_ROOT, "scripts")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+from step_34_solve_interior import hayward_mass, hayward_lapse_sq, sgb_scalar_exterior
 
 # Physical constants
 G_NEWTON = 6.67430e-11
@@ -282,29 +285,201 @@ def main():
     print(f"  M87* sigma: {eht2['M87']['sigma_tep']:.3f} (Schw: {eht2['M87']['sigma_schw']:.3f})")
     print(f"  Sgr A* sigma: {eht2['SgrA']['sigma_tep']:.3f} (Schw: {eht2['SgrA']['sigma_schw']:.3f})")
 
-    # 6b. Unstretched-space temporal metric evaluation at fiducial eta = 0.30
-    # Under tilde_g_{mu nu} = g_{mu nu} - (A^2(phi)-1) U_mu U_nu (space unstretched,
-    # clocks slowed by A(phi) = exp(-phi(r)) < 1), the null effective potential is
-    # V_eff_unstretched(r) = exp(-2 phi(r)) F(r) / r^2, producing a POSITIVE phantom mass!
-    unstretched_results = {}
-    for label_q, q_val in [("sGB_SZ_eta_0p30", 0.200), ("Step34_BVP_Qeff", 0.23587483081860303)]:
-        def _V_unstr(r_val, q=q_val):
-            phi_r = q / np.sqrt(r_val**2 + g_crit**2)
-            return np.exp(-2.0 * phi_r) * F_func(r_val, g_crit) / (r_val**2)
-        res_u = minimize_scalar(lambda r_val: -_V_unstr(r_val), bounds=(1.8, 6.0), method='bounded')
+    # 6b. Unstretched-space temporal metric evaluation using full solved profiles
+    # Under tilde_g_{mu nu} = -A_loc^2(phi) U_mu U_nu + A_sp^2 Pi_{mu nu} (space
+    # unstretched at fixed epoch, clocks slowed by A_loc(phi) = exp(-phi(r)) < 1),
+    # the null effective potential is V_eff_unstretched(r) = exp(-2 phi(r)) F(r)/r^2,
+    # producing a POSITIVE phantom mass.
+    #
+    # Provenance rule: every Step 34 BVP branch is loaded directly from
+    # results/step_34_solve_interior.json and evaluated on its own solved
+    # radial profile phi(r) at its own core scale g — never mixing T_max from
+    # one coupling with Q_eff from another, and never replacing a solved BVP
+    # profile with a charge-only 1/r proxy.
+    def _evaluate_unstretched(phi_fn, g_eval, r_bounds=(1.8, 12.0)):
+        def _V_unstr(r_val):
+            return np.exp(-2.0 * float(phi_fn(r_val))) * F_func(r_val, g_eval) / (r_val**2)
+        res_u = minimize_scalar(lambda r_val: -_V_unstr(r_val), bounds=r_bounds, method='bounded')
         r_ps_u = float(res_u.x)
         b_c_u = float(1.0 / np.sqrt(_V_unstr(r_ps_u)))
         ph_u = float(b_c_u / b_c_schw - 1.0)
         eht_u = compute_eht_comparison(b_c_u)
-        unstretched_results[label_q] = {
-            "Q_s": float(q_val),
+        return {
+            "g": float(g_eval),
             "r_ps": r_ps_u,
             "b_c": b_c_u,
             "phantom_mass_percent": float(ph_u * 100.0),
             "mass_ratio": float(b_c_u / b_c_schw),
-            "interpretation": "positive phantom mass (apparent mass excess, matching galactic/cluster sign)",
             "eht": eht_u,
         }
+
+    unstretched_results = {}
+
+    # (i) Canonical Sotiriou-Zhou exterior full profile at fiducial eta = +0.30
+    eta_fid = 0.30
+    q_sz = 2.0 * eta_fid * M / 3.0
+    sz_full = _evaluate_unstretched(lambda r_val: sgb_scalar_exterior(r_val, M, eta_fid), g_crit)
+    sz_full.update({
+        "branch_id": "sGB_SZ_exterior_full_profile",
+        "source": "Sotiriou-Zhou analytic exterior profile phi(r)=Q_s(1/r+M/r^2+4M^2/(3r^3))",
+        "profile_method": "analytic_full_profile",
+        "eta": eta_fid,
+        "Q_s": float(q_sz),
+        "interpretation": "positive phantom mass on canonical sGB exterior profile (matches galactic/cluster sign)",
+    })
+    unstretched_results["sGB_SZ_full_profile_eta_0p30"] = sz_full
+
+    # (ii) Named Step 34 BVP branches evaluated on their actual solved phi(r) profiles
+    step34_path = os.path.join(RESULTS_DIR, "step_34_solve_interior.json")
+    if not os.path.exists(step34_path):
+        raise FileNotFoundError(
+            f"Missing {step34_path}: run step_34_solve_interior.py before step_36_phantom_mass_critical.py."
+        )
+    with open(step34_path, "r") as f:
+        step34_data = json.load(f)
+    step34_branches = step34_data.get("branches", {})
+    if not step34_branches:
+        raise ValueError(
+            "step_34_solve_interior.json does not contain exported 'branches' provenance records."
+        )
+
+    step34_optical_branches = {}
+    print("\n--- 6b. Unstretched-space optical shadows on full solved profiles ---")
+    print(
+        f"  {'sGB_SZ_full_profile_eta_0p30':52s} | Q_s={q_sz:+.4f} | "
+        f"ph={sz_full['phantom_mass_percent']:+6.2f}% | "
+        f"M87={sz_full['eht']['M87']['shadow_tep_uas']:5.2f} ({sz_full['eht']['M87']['sigma_tep']:+.3f}s) | "
+        f"SgrA={sz_full['eht']['SgrA']['shadow_tep_uas']:5.2f} ({sz_full['eht']['SgrA']['sigma_tep']:+.3f}s)"
+    )
+
+    for bid, brec in step34_branches.items():
+        prof = brec.get("profile")
+        if not prof or "r" not in prof or "phi" not in prof:
+            raise ValueError(f"Step 34 branch '{bid}' is missing exported radial profile arrays.")
+        r_arr = np.asarray(prof["r"], dtype=float)
+        phi_arr = np.asarray(prof["phi"], dtype=float)
+        phi_spline = CubicSpline(r_arr, phi_arr, extrapolate=False)
+        g_branch = float(brec["g"])
+        eval_res = _evaluate_unstretched(lambda r_val, sp=phi_spline: float(sp(r_val)), g_branch)
+        eval_res.update({
+            "branch_id": bid,
+            "source": "step_34_solve_interior.json",
+            "profile_method": "solved_bvp_cubic_spline",
+            "coupling": brec["coupling"],
+            "coupling_params": brec.get("coupling_params", {}),
+            "gb_source": brec["gb_source"],
+            "phi_c": float(brec["phi_c"]),
+            "Q_eff": float(brec["Q_eff"]),
+            "T_max": float(brec["T_max"]),
+            "N_min": float(brec["N_min"]),
+            "N_tilde_min": float(brec["N_tilde_min"]),
+            "regular": bool(brec["regular"]),
+            "monotone_well": bool(brec["monotone_well"]),
+            "passes_nominal_darkness": bool(brec["T_max"] > 21.544346900318832),
+            "passes_conservative_darkness": bool(brec["T_max"] > 1000.0),
+            "passes_eht_2sigma": bool(
+                abs(eval_res["eht"]["M87"]["sigma_tep"]) <= 2.0
+                and abs(eval_res["eht"]["SgrA"]["sigma_tep"]) <= 2.0
+            ),
+        })
+        step34_optical_branches[bid] = eval_res
+        print(
+            f"  {bid:52s} | T_max={eval_res['T_max']:8.2f} Q_eff={eval_res['Q_eff']:+.4f} | "
+            f"ph={eval_res['phantom_mass_percent']:+6.2f}% | "
+            f"M87={eval_res['eht']['M87']['shadow_tep_uas']:5.2f} ({eval_res['eht']['M87']['sigma_tep']:+.3f}s) | "
+            f"SgrA={eval_res['eht']['SgrA']['shadow_tep_uas']:5.2f} ({eval_res['eht']['SgrA']['sigma_tep']:+.3f}s)"
+        )
+
+    unstretched_results["step34_solved_branches"] = step34_optical_branches
+
+    # (iii) Labelled charge-only 1/r proxy diagnostic (for transparent comparison only)
+    sz_proxy = _evaluate_unstretched(
+        lambda r_val: q_sz / np.sqrt(r_val**2 + g_crit**2), g_crit, r_bounds=(1.8, 6.0)
+    )
+    sz_proxy.update({
+        "branch_id": "sGB_SZ_charge_only_proxy_diagnostic",
+        "source": "truncated 1/sqrt(r^2+g_crit^2) monopole proxy (diagnostic only; omits 1/r^2 and 1/r^3 SZ terms)",
+        "profile_method": "charge_only_monopole_proxy",
+        "Q_s": float(q_sz),
+    })
+    unstretched_results["diagnostic_charge_only_proxy"] = sz_proxy
+
+    # 6c. Canonical sigma = 1 reciprocal causal matter metric evaluation
+    # Under tilde_g_{mu nu} = -A_loc^2(phi) U_mu U_nu + A_loc^{-2}(phi) A_sp^2 Pi_{mu nu}
+    # (Paper 0 v0.19 canonical Causal Area Reciprocity closure, sigma = 1),
+    # the static null effective potential is V_eff_recip(r) = exp(-4 phi(r)) F(r)/r^2,
+    # doubling the static refractive optical potential so Phi_lens = Phi_dyn.
+    def _evaluate_reciprocal_sigma1(phi_fn, g_eval, r_bounds=(1.8, 14.0)):
+        def _V_recip(r_val):
+            return np.exp(-4.0 * float(phi_fn(r_val))) * F_func(r_val, g_eval) / (r_val**2)
+        res_r = minimize_scalar(lambda r_val: -_V_recip(r_val), bounds=r_bounds, method='bounded')
+        r_ps_r = float(res_r.x)
+        b_c_r = float(1.0 / np.sqrt(_V_recip(r_ps_r)))
+        ph_r = float(b_c_r / b_c_schw - 1.0)
+        eht_r = compute_eht_comparison(b_c_r)
+        return {
+            "sigma": 1,
+            "g": float(g_eval),
+            "r_ps": r_ps_r,
+            "b_c": b_c_r,
+            "phantom_mass_percent": float(ph_r * 100.0),
+            "mass_ratio": float(b_c_r / b_c_schw),
+            "eht": eht_r,
+        }
+
+    reciprocal_sigma1_results = {}
+    print("\n--- 6c. Canonical sigma = 1 reciprocal optical shadows on full solved profiles ---")
+    for eta_val, label_tag in [(0.15, "sGB_SZ_full_profile_eta_0p15"), (0.30, "sGB_SZ_full_profile_eta_0p30")]:
+        q_val = 2.0 * eta_val * M / 3.0
+        sz_rec = _evaluate_reciprocal_sigma1(lambda r_val, ev=eta_val: sgb_scalar_exterior(r_val, M, ev), g_crit)
+        sz_rec.update({
+            "branch_id": f"sGB_SZ_exterior_sigma1_{label_tag}",
+            "source": "Sotiriou-Zhou analytic exterior profile phi(r)=Q_s(1/r+M/r^2+4M^2/(3r^3))",
+            "profile_method": "analytic_full_profile",
+            "eta": float(eta_val),
+            "Q_s": float(q_val),
+            "passes_eht_2sigma": bool(
+                abs(sz_rec["eht"]["M87"]["sigma_tep"]) <= 2.0
+                and abs(sz_rec["eht"]["SgrA"]["sigma_tep"]) <= 2.0
+            ),
+        })
+        reciprocal_sigma1_results[label_tag] = sz_rec
+        print(
+            f"  {label_tag:52s} | Q_s={q_val:+.4f} | "
+            f"ph={sz_rec['phantom_mass_percent']:+6.2f}% | "
+            f"M87={sz_rec['eht']['M87']['shadow_tep_uas']:5.2f} ({sz_rec['eht']['M87']['sigma_tep']:+.3f}s) | "
+            f"SgrA={sz_rec['eht']['SgrA']['shadow_tep_uas']:5.2f} ({sz_rec['eht']['SgrA']['sigma_tep']:+.3f}s)"
+        )
+
+    step34_sigma1_branches = {}
+    for bid, brec in step34_branches.items():
+        prof = brec.get("profile")
+        r_arr = np.asarray(prof["r"], dtype=float)
+        phi_arr = np.asarray(prof["phi"], dtype=float)
+        phi_spline = CubicSpline(r_arr, phi_arr, extrapolate=False)
+        g_branch = float(brec["g"])
+        eval_s1 = _evaluate_reciprocal_sigma1(lambda r_val, sp=phi_spline: float(sp(r_val)), g_branch)
+        eval_s1.update({
+            "branch_id": bid,
+            "source": "step_34_solve_interior.json",
+            "profile_method": "solved_bvp_cubic_spline",
+            "phi_c": float(brec["phi_c"]),
+            "Q_eff": float(brec["Q_eff"]),
+            "T_max": float(brec["T_max"]),
+            "passes_conservative_darkness": bool(brec["T_max"] > 1000.0),
+            "passes_eht_2sigma": bool(
+                abs(eval_s1["eht"]["M87"]["sigma_tep"]) <= 2.0
+                and abs(eval_s1["eht"]["SgrA"]["sigma_tep"]) <= 2.0
+            ),
+        })
+        step34_sigma1_branches[bid] = eval_s1
+        print(
+            f"  {bid:52s} | T_max={eval_s1['T_max']:8.2f} Q_eff={eval_s1['Q_eff']:+.4f} | "
+            f"ph={eval_s1['phantom_mass_percent']:+6.2f}% | "
+            f"M87={eval_s1['eht']['M87']['shadow_tep_uas']:5.2f} ({eval_s1['eht']['M87']['sigma_tep']:+.3f}s) | "
+            f"SgrA={eval_s1['eht']['SgrA']['shadow_tep_uas']:5.2f} ({eval_s1['eht']['SgrA']['sigma_tep']:+.3f}s)"
+        )
+    reciprocal_sigma1_results["step34_solved_branches"] = step34_sigma1_branches
 
     # 7. Summary
     print("\n" + "=" * 70)
@@ -347,6 +522,7 @@ def main():
             "geodesics_transiting": n_transit,
         },
         "unstretched_space_temporal_metric_at_g_crit": unstretched_results,
+        "reciprocal_sigma1_temporal_metric_at_g_crit": reciprocal_sigma1_results,
         "at_g_above": {
             "g": float(g_above),
             "F_min": float(F_min2),

@@ -1,45 +1,45 @@
 {
   "description": "Joint forward-model: composition vs calibration",
   "hypotheses": {
-    "D_dyn": 1.0000000070071244,
-    "M_g_Msun": 4311232.358899671,
-    "M_matter_Msun": 4305988.984213758,
-    "M_phantom_Msun": 5243.374685912393,
-    "M_phantom_fraction": 0.0012162125001424482,
-    "S_a": 1.0009737639017033,
-    "T_P": 1.0001218353403147,
-    "calibration_hypothesis": false,
-    "composition_hypothesis": true,
-    "ratio_Mg_Mmatter": 1.001217693474167
+    "D_dyn": 1.0,
+    "M_g_Msun": 4329997.808158057,
+    "M_matter_Msun": 4329997.808158062,
+    "M_phantom_Msun": -5.587935447692871e-09,
+    "M_phantom_fraction": -1.2905169229334853e-15,
+    "S_a": 1.0007181883517113,
+    "T_P": 1.0003592877146315,
+    "calibration_hypothesis": true,
+    "composition_hypothesis": false,
+    "ratio_Mg_Mmatter": 0.9999999999999987
   },
-  "interpretation": "At S2 pericentre (r ~ 1370 R_s), the TEP conformal factor is A ~ 1.000243, C_V - 1 ~ 1.65e-03, and the TEP M_phantom fraction is ~ 1.22e-03. The S-star data at current precision cannot distinguish H_composition from H_calibration, nor TEP from GR. The decisive test requires horizon-scale observations.",
+  "interpretation": "At S2 pericentre (r ~ 1392 R_s), the TEP conformal factor is A ~ 1.000000, C_V - 1 ~ 5.40e-04, and the TEP M_phantom fraction is ~ 1.29e-15. The S-star data at current precision cannot distinguish H_composition from H_calibration, nor TEP from GR. The decisive test requires horizon-scale observations.",
   "proper_volume_diagnostic": {
     "GR_benchmark": {
-      "C_V": 1.0005487334564465,
-      "V_apparent_AU3": 6570423.780210852,
-      "V_proper_AU3": 6574029.191562085,
+      "C_V": 1.0005397293727694,
+      "V_apparent_AU3": 7066525.3098079255,
+      "V_proper_AU3": 7070339.321081047,
       "eta": 0.0,
-      "r_boundary_AU": 116.1898677685087,
-      "r_boundary_Rs": 1369.5489408728042
+      "r_boundary_AU": 119.04352267941536,
+      "r_boundary_Rs": 1392.3923962526544
     },
     "apocentre": {
-      "C_V": 1.0000952098752252,
-      "V_apparent_AU3": 34303370042.434002,
-      "V_proper_AU3": 34306636062.01554,
-      "eta": 0.9999999999995881,
-      "r_boundary_AU": 2015.6543477165467,
-      "r_boundary_Rs": 23758.846877946587
+      "C_V": 1.000032353846664,
+      "V_apparent_AU3": 34177585849.620995,
+      "V_proper_AU3": 34178691625.99292,
+      "eta": 2.504030491257917e-12,
+      "r_boundary_AU": 2013.1876514951027,
+      "r_boundary_Rs": 23547.246545453847
     },
     "pericentre": {
-      "C_V": 1.0016456012038182,
-      "V_apparent_AU3": 6570423.780210852,
-      "V_proper_AU3": 6581236.077493163,
-      "eta": 0.9999999999995881,
-      "r_boundary_AU": 116.1898677685087,
-      "r_boundary_Rs": 1369.5489408728042
+      "C_V": 1.0005397293727694,
+      "V_apparent_AU3": 7066525.3098079255,
+      "V_proper_AU3": 7070339.321081047,
+      "eta": 2.504030491257917e-12,
+      "r_boundary_AU": 119.04352267941536,
+      "r_boundary_Rs": 1392.3923962526544
     }
   },
   "status": "success",
   "step": "step_47_joint_forward",
-  "timestamp": "2026-10-15T23:33:14.196530"
+  "timestamp": "2026-12-08T13:41:56.109974"
 }

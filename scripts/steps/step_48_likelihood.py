@@ -42,8 +42,8 @@ sys.path.insert(0, str(PROJECT_ROOT))
 sys.path.insert(0, str(PROJECT_ROOT / "scripts" / "steps"))
 sys.path.insert(0, str(PROJECT_ROOT / "scripts" / "steps" / "inference"))
 
-from step_46_tep_transfer import tep_residuals
-from step_44_gr_fit import gr_residuals
+from step_46_tep_transfer import tep_residuals, PARAM_NAMES_TEP
+from step_44_gr_fit import gr_residuals, PARAM_NAMES_GR
 
 from bh_common import (
     ensure_dirs,
@@ -100,35 +100,9 @@ def main():
     gr_fit = json.loads(gr_fit_path.read_text())
     tep_fit = json.loads(tep_fit_path.read_text())
 
-    # Extract best-fit parameters
-    gr_theta = np.array([
-        gr_fit["best_fit"]["M_BH (M_sun)"]["value"],
-        gr_fit["best_fit"]["R0 (pc)"]["value"],
-        gr_fit["best_fit"]["a (arcsec)"]["value"],
-        gr_fit["best_fit"]["e"]["value"],
-        gr_fit["best_fit"]["i (deg)"]["value"],
-        gr_fit["best_fit"]["omega (deg)"]["value"],
-        gr_fit["best_fit"]["Omega (deg)"]["value"],
-        gr_fit["best_fit"]["T (yr)"]["value"],
-        gr_fit["best_fit"]["t_peri (yr)"]["value"],
-        gr_fit["best_fit"]["x0 (arcsec)"]["value"],
-        gr_fit["best_fit"]["y0 (arcsec)"]["value"],
-    ])
-
-    tep_theta = np.array([
-        tep_fit["best_fit"]["M_BH (M_sun)"]["value"],
-        tep_fit["best_fit"]["R0 (pc)"]["value"],
-        tep_fit["best_fit"]["a (arcsec)"]["value"],
-        tep_fit["best_fit"]["e"]["value"],
-        tep_fit["best_fit"]["i (deg)"]["value"],
-        tep_fit["best_fit"]["omega (deg)"]["value"],
-        tep_fit["best_fit"]["Omega (deg)"]["value"],
-        tep_fit["best_fit"]["T (yr)"]["value"],
-        tep_fit["best_fit"]["t_peri (yr)"]["value"],
-        tep_fit["best_fit"]["x0 (arcsec)"]["value"],
-        tep_fit["best_fit"]["y0 (arcsec)"]["value"],
-        tep_fit["best_fit"]["eta_TEP"]["value"],
-    ])
+    # Extract best-fit parameters (full 14-parameter GR and 15-parameter TEP baselines)
+    gr_theta = np.array([gr_fit["best_fit"][k]["value"] for k in PARAM_NAMES_GR], dtype=float)
+    tep_theta = np.array([tep_fit["best_fit"][k]["value"] for k in PARAM_NAMES_TEP], dtype=float)
 
     # Compute chi-squared for each model
     res_gr = gr_residuals(gr_theta, astrometry, spectroscopy)
@@ -158,9 +132,10 @@ def main():
     bf_aic = np.exp(-delta_aic / 2)
 
     # --- Wilks' theorem ---
-    # The TEP model has 1 extra parameter (eta_TEP)
-    # Under the null (GR, eta=0), delta_chi2 should follow chi^2(1)
-    p_value = 1 - stats.chi2.cdf(delta_chi2, df=1)
+    # The TEP model has 1 extra parameter (eta_TEP >= 0).
+    # Clamp tiny numerical negative delta_chi2 to 0.0 for chi^2 CDF.
+    p_value = float(1.0 - stats.chi2.cdf(max(0.0, float(delta_chi2)), df=1))
+    locked_cmp = tep_fit.get("comparison", {}).get("locked_eta_0p30_equal_params")
 
     # --- Results ---
     print_status("--- Chi-squared values ---", "TITLE")
@@ -236,6 +211,7 @@ def main():
             "dof": 1,
             "p_value": float(p_value),
         },
+        "locked_eta_0p30_equal_params": locked_cmp,
         "interpretation": interpretation,
         "n_data": int(n_data),
         "n_params": {"GR": int(n_params_gr), "TEP": int(n_params_tep)},
