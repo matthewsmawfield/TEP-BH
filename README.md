@@ -5,8 +5,8 @@
 ![TEP-BH: Black Holes and the Temporal Horizon](site/public/image.webp)
 
 **Author:** Matthew Lukin Smawfield  
-**Version:** v0.5 (Bahrain)  
-**First published:** 29 July 2026 · **Last updated:** 15 December 2026
+**Version:** v0.6 (Bahrain)  
+**First published:** 29 July 2026 · **Last updated:** 27 December 2026
 **Status:** Preprint  
 **DOI:** [10.5281/zenodo.21677826](https://doi.org/10.5281/zenodo.21677826)  
 **Website:** [https://mlsmawfield.com/tep/bh/](https://mlsmawfield.com/tep/bh/)  
@@ -16,7 +16,7 @@
 
 <!-- Generated from site/components/0_abstract.html; update the manuscript source, then run tools/sync_current_corpus_readmes.py. -->
 
-The Temporal Equivalence Principle treats proper time as a dynamical field. Matter, light, and ideal clocks couple to the universal causal metric $\tilde g_{\mu\nu} = -A_{\rm loc}²(u_{\rm grav}(\mathbf x))\,U_\mu U_\nu + A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))\,A_{\rm sp}²(u_{\rm drift}(t,\mathbf x))\,\Pi_{\mu\nu} + B_{\rm eff}(u_{\rm grav},\xi_{\rm grav})\bigl[\nabla_\mu\phi\nabla_\nu\phi-(U\cdot\nabla\phi)²U_\mu U_\nu\bigr]$ ($U_\mu \equiv -\nabla_\mu\theta/\sqrt{-(\nabla\theta)²}$, $\Pi_{\mu\nu} = g_{\mu\nu} + U_\mu U_\nu$; written in isotropic conformal–disformal shorthand as $\tilde g_{\mu\nu}=A²(\phi)g_{\mu\nu}+B(\phi)\nabla_\mu\phi\nabla_\nu\phi$). The Einstein-frame metric carries the gravitational dynamics; tensor propagation is determined by the principal symbol of the coupled temporal–geometric equations.
+The Temporal Equivalence Principle treats proper time as a dynamical field. Matter, light, and ideal clocks couple to the universal causal metric $\tilde g_{\mu\nu} = -A_{\rm loc}²(u_{\rm grav}(\mathbf x))\,U_\mu U_\nu + A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))\,A_{\rm sp}²(u_{\rm drift}(t,\mathbf x))\,\Pi_{\mu\nu}$ $+$ $B_{\rm eff}(u_{\rm grav},\xi_{\rm grav})\bigl[\nabla_\mu\phi\nabla_\nu\phi-(U\cdot\nabla\phi)²U_\mu U_\nu\bigr]$ ($U_\mu \equiv -\nabla_\mu\theta/\sqrt{-(\nabla\theta)²}$, $\Pi_{\mu\nu} = g_{\mu\nu} + U_\mu U_\nu$; written in isotropic conformal–disformal shorthand as $\tilde g_{\mu\nu}=A²(\phi)g_{\mu\nu}+B(\phi)\nabla_\mu\phi\nabla_\nu\phi$). The Einstein-frame metric carries the gravitational dynamics; tensor propagation is determined by the principal symbol of the coupled temporal–geometric equations.
 
 This paper develops the strong-field consequence: Under TEP, a black hole is modeled as a temporal well—a target regular spatial region in which matter-frame clock rates become strongly suppressed. A continuous, extreme but finite gradient in proper-time rate provides a unified mechanism for the principal observational signatures attributed to a black hole.
 
@@ -26,7 +26,7 @@ The temporal field cannot sit passively on fixed Schwarzschild geometry: finite 
 
 Four observational consequences follow from one temporal field: time transfer, mass inference, photon accessibility, and ringdown. Weak-field data recover GR; horizon-scale images constrain the photon-region geometry but do not directly establish an event horizon; gravitational-wave ringdown provides the sharpest test, because TEP replaces the purely ingoing event-horizon condition with propagation through a regular temporal domain, changing the late-time spectral problem. Cosmological expansion and black-hole collapse are dual misreadings of dynamical proper time.
 
-The scope of the construction is stated plainly. The temporal-well criteria are derived as necessary conditions, with quantitative evaluations across fixed Schwarzschild (incompatibility proof), perturbative sGB exterior, and the regular Hayward-class interior (Step 34). On the isotropic conformal benchmark ($\tilde g_{\mu\nu}=A²(\phi)g_{\mu\nu}$, where spatial stretching cancels $A²(\phi)$ out of null geodesics), only the softened Hayward core acts on the photon sphere, yielding a $-5.4\%$ to $-6.3\%$ shadow contraction; under the canonical Causal Area Reciprocity temporal metric $\tilde g_{\mu\nu}=-A_{\rm loc}²(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm loc}^{-2\sigma}(u_{\rm grav}(\mathbf x))A_{\rm sp}²(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}$ ($U_\mu\equiv-\nabla_\mu\theta/\sqrt{-(\nabla\theta)²}$, $\sigma=1$ canonical reciprocal closure where $\tilde V_{\rm eff}^{(\sigma=1)}(r)=e^{-4\phi(r)}F(r)/r²$ doubles the static refractive optical potential relative to the $\sigma=0$ lapse-only floor $\tilde V_{\rm eff}^{(\sigma=0)}(r)=e^{-2\phi(r)}F(r)/r²$, Step 36), the canonical $\sigma=1$ Sotiriou–Zhou exterior profile matches the EHT M87$^\ast$ shadow at half coupling ($\eta=+0.15$, $Q_s=0.10\,M$: $M_{\rm phantom}=+5.80\%$, M87$^\ast$ $41.99\,\mu$as or $-0.003\sigma$ vs $42.0\pm3.0\,\mu$as, Sgr A$^\ast$ $56.34\,\mu$as or $+1.09\sigma$ vs $48.7\pm7.0\,\mu$as) and remains within $2\sigma$ of both EHT shadows at $\eta=+0.30$ ($Q_s=0.20\,M$: $M_{\rm phantom}=+16.93\%$, M87$^\ast$ $46.41\,\mu$as or $+1.47\sigma$, Sgr A$^\ast$ $62.27\,\mu$as or $+1.94\sigma$; conservative $\sigma=0$ floor at $\eta=+0.30$: $+5.80\%$), while the single-branch regular saturating interior BVP ($\phi_0=0.5$, $Q_{\rm eff}=0.226\,M$) yields $M_{\rm phantom}=+19.88\%$ on $\sigma=1$ ($+7.28\%$ to $+7.30\%$ on the $\sigma=0$ floor, both inside the Step 39 calibration-marginalized $95\%$ visibility interval $[-8.00\%,+21.75\%]$) while simultaneously reaching operational darkness $\mathcal{Z}_{\max}=39.3$ at $g=1.06\,M$ and $\mathcal{Z}_{\max}=1{,}686$ at $g_{\rm crit}+10^{-6}\,M$ above the conservative threshold $\mathcal{T}_{\rm dark}=10^{3}$, unifying the positive phantom-mass sign ($M_{\rm phantom}>0$) across black-hole, galactic, and cluster scales on a single branch. The disformal normalisation $B_0 = 1$ used here is a positive-sign ($B\geq0$) strong-field benchmark. Paper 0's loop diagnostic also tests a positive coefficient, but defines its dimensionless normalization separately (Appendix E, R6); the earlier $B_0 \approx -3\times10^{-3}$ volume-balance calibration is excluded by the sign requirement. What remains open at horizon curvature scales is the non-perturbative UV join between this geometrized strong-field normalization ($B_0 = 1\,M_{\rm BH}²$) and the weak-field disformal operator $B(u_{\rm grav})$ anchored in Paper 0 Step 88 to the derived cosmic-drift scale $\Lambda_T = \sqrt{M_{\rm Pl}H_{\rm drift}/c} = 1.91\text{ meV}$ (with canonical $B_0=+1$ satisfying the dressed Cassini bounds $B_0 \le 18.1$ Shapiro and $B_0 \le 498.3$ Doppler; the undressed control is $B_0 \le 1.85\times10^{-5}$). Finally, the construction is carried out in static spherical symmetry; the rotating generalisation is required for direct comparison with EHT images and LIGO ringdown, so the non-rotating shadow and quasinormal-mode figures are mechanism demonstrations, not direct observational predictions.
+The scope of the construction is stated plainly. The temporal-well criteria are derived as necessary conditions, with quantitative evaluations across fixed Schwarzschild (incompatibility proof), perturbative sGB exterior, and the regular Hayward-class interior (Step 34). On the isotropic conformal benchmark ($\tilde g_{\mu\nu}=A²(\phi)g_{\mu\nu}$, where spatial stretching cancels $A²(\phi)$ out of null geodesics), only the softened Hayward core acts on the photon sphere, yielding a $-5.4\%$ to $-6.3\%$ shadow contraction; under the canonical Causal Area Reciprocity temporal metric $\tilde g_{\mu\nu}=-A_{\rm loc}²(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm loc}^{-2\sigma}(u_{\rm grav}(\mathbf x))A_{\rm sp}²(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}$ ($U_\mu\equiv-\nabla_\mu\theta/\sqrt{-(\nabla\theta)²}$, $\sigma=1$ canonical reciprocal closure where $\tilde V_{\rm eff}^{(\sigma=1)}(r)=e^{-4\phi(r)}F(r)/r²$ doubles the static refractive optical potential relative to the $\sigma=0$ lapse-only floor $\tilde V_{\rm eff}^{(\sigma=0)}(r)=e^{-2\phi(r)}F(r)/r²$, Step 36), the canonical $\sigma=1$ Sotiriou–Zhou exterior profile matches the EHT M87$^\ast$ shadow at half coupling ($\eta=+0.15$, $Q_s=0.10\,M$: $M_{\rm phantom}=+5.80\%$, M87$^\ast$ $41.99\,\mu$as or $-0.003\sigma$ vs $42.0\pm3.0\,\mu$as, Sgr A$^\ast$ $56.34\,\mu$as or $+1.09\sigma$ vs $48.7\pm7.0\,\mu$as) and remains within $2\sigma$ of both EHT shadows at $\eta=+0.30$ ($Q_s=0.20\,M$: $M_{\rm phantom}=+16.93\%$, M87$^\ast$ $46.41\,\mu$as or $+1.47\sigma$, Sgr A$^\ast$ $62.27\,\mu$as or $+1.94\sigma$; conservative $\sigma=0$ floor at $\eta=+0.30$: $+5.80\%$), while the single-branch regular saturating interior BVP ($\phi_0=0.5$, $Q_{\rm eff}=0.226\,M$) yields $M_{\rm phantom}=+19.88\%$ on $\sigma=1$ ($+7.28\%$ to $+7.30\%$ on the $\sigma=0$ floor, both inside the Step 39 calibration-marginalized $95\%$ visibility interval $[-8.00\%,+21.75\%]$) while simultaneously reaching operational darkness $\mathcal{Z}_{\max}=39.3$ at $g=1.06\,M$ and $\mathcal{Z}_{\max}=1{,}686$ at $g_{\rm crit}+10^{-6}\,M$ above the conservative threshold $\mathcal{T}_{\rm dark}=10^{3}$, unifying the positive phantom-mass sign ($M_{\rm phantom}>0$) across black-hole, galactic, and cluster scales on a single branch. The disformal normalisation $B_0 = 1$ used here is a positive-sign ($B\geq0$) strong-field benchmark. Paper 0's loop diagnostic also tests a positive coefficient, but defines its dimensionless normalization separately (Appendix E, R6); a negative $B_0 \approx -3\times10^{-3}$ volume-balance calibration is excluded by the sign requirement. What remains open at horizon curvature scales is the non-perturbative UV join between this geometrized strong-field normalization ($B_0 = 1\,M_{\rm BH}²$) and the weak-field disformal operator $B(u_{\rm grav})$ anchored in Paper 0 Step 88 to the derived cosmic-drift scale $\Lambda_T = \sqrt{M_{\rm Pl}H_{\rm drift}/c} = 1.91\text{ meV}$ (with canonical $B_0=+1$ satisfying the dressed Cassini bounds $B_0 \le 18.1$ Shapiro and $B_0 \le 498.3$ Doppler; the undressed control is $B_0 \le 1.85\times10^{-5}$). Finally, the construction is carried out in static spherical symmetry; the rotating generalisation is required for direct comparison with EHT images and LIGO ringdown, so the non-rotating shadow and quasinormal-mode figures are mechanism demonstrations, not direct observational predictions.
 
 Keywords: Temporal Equivalence Principle, temporal well, temporal horizon, dynamical proper time, phantom mass, isochrony axiom, conformal-disformal metric, Schwarzschild incompatibility, apparent compactness, black holes, modified gravity, temporal shear, black-hole observations
 
@@ -86,7 +86,7 @@ npm run build
 
 This generates:
 - `site/dist/index.html` — static manuscript
-- `F28-TEP-BH-v0.5-Bahrain.md` — root markdown manuscript
+- `F28-TEP-BH-v0.6-Bahrain.md` — root markdown manuscript
 
 ## PDF Generation
 
@@ -94,7 +94,7 @@ This generates:
 python scripts/utils/generate_site_pdf.py --quality high --wait-time 8
 ```
 
-Generates `F28-TEP-BH-v0.5-Bahrain.pdf` in both the root and `site/public/docs/`.
+Generates `F28-TEP-BH-v0.6-Bahrain.pdf` in both the root and `site/public/docs/`.
 
 ## Project Structure
 
@@ -113,8 +113,8 @@ TEP-BH/
 │   ├── build.js          # Site build script
 │   └── manifest.json     # Site manifest
 ├── manuscripts/          # Markdown manuscripts
-├── F28-TEP-BH-v0.5-Bahrain.md  # Auto-generated root manuscript
-└── F28-TEP-BH-v0.5-Bahrain.pdf # Generated PDF
+├── F28-TEP-BH-v0.6-Bahrain.md  # Auto-generated root manuscript
+└── F28-TEP-BH-v0.6-Bahrain.pdf # Generated PDF
 ```
 
 ## License
@@ -157,7 +157,7 @@ Creative Commons Attribution 4.0 International License (CC BY 4.0) — see [LICE
   journal={Zenodo},
   year={2026},
   doi={10.5281/zenodo.21677826},
-  note={Preprint v0.5 (Bahrain)},
+  note={Preprint v0.6 (Bahrain)},
   license={CC-BY-4.0}
 }
 ```

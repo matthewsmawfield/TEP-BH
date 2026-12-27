@@ -78,6 +78,7 @@ CORE_STEPS = [
     ("step_09_spin_bias", "Spin Bias Analysis", ["step_03_raytracing"]),
     ("step_10_tde_missing_flares", "TDE Missing Flares — Sub-Eddington TDE Luminosities", []),
     ("step_11_eht_polarization", "EHT Polarization — Exterior-Null Result", ["step_00_data_download", "step_03_raytracing"]),
+    ("step_11b_gaia_dr4_dormant_bh_screening", "Gaia DR4 Dormant Black-Hole Screening Audit", []),
 ]
 
 # Phase 2: Core — Coupled Solution (12–15)
@@ -153,11 +154,12 @@ INFERENCE_STEPS = [
     ("step_47_joint_forward", "Joint Forward-Model", ["step_46_tep_transfer"]),
     ("step_48_likelihood", "Likelihood Comparison", ["step_46_tep_transfer"]),
     ("step_49_posterior", "Phantom Mass Posterior (MCMC)", ["step_48_likelihood"]),
+    ("step_99_sympy_bh_audit", "First-Principles SymPy Symbolic Audit", []),
 ]
 
 # Phase boundaries for --start-step / --stop-step by phase name
 PHASE_BOUNDARIES = {
-    "core": ("step_00_data_download", "step_11_eht_polarization"),
+    "core": ("step_00_data_download", "step_11b_gaia_dr4_dormant_bh_screening"),
     "coupled": ("step_12_self_gravitating", "step_15_dynamical_signatures"),
     "geometry": ("step_16_exact_geometry", "step_19_observer_frequency_transfer"),
     "observables": ("step_20_corrected_observables", "step_24_conformal_invariance_check"),
@@ -166,7 +168,7 @@ PHASE_BOUNDARIES = {
     "phantom": ("step_35_mass_bias_sign", "step_39_eht_visibility_fit"),
     "kerr_gw": ("step_40_kerr_sgb_true", "step_41_gw250114_confrontation"),
     "figures": ("step_42_generate_figures", "step_42_generate_figures"),
-    "inference": ("step_43_sstar_data", "step_49_posterior"),
+    "inference": ("step_43_sstar_data", "step_99_sympy_bh_audit"),
 }
 
 ALL_PHASES = [
@@ -476,7 +478,7 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=""\
 """Phases (step_NN):
-  core       00-11  Data & fixed-background
+  core       00-11b Data & fixed-background
   coupled    12-15  Self-grav sGB, Kerr-TEP, dynamical
   geometry   16-19  Exact geometry, null expansions, redshift
   observables 20-24 Corrected observables, cT, quadratic action

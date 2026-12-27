@@ -1,4 +1,5 @@
-v0.5 (Bahrain) — 15 December 2026 — Schwarzschild tensor-operator benchmark restatement and standalone chronometric alignment
+v0.6 (Bahrain) — 27 December 2026 — Gaia DR4 dormant black-hole wide-binary screening audit
 
-- Reframed the ringdown benchmark appendices around the Schwarzschild tensor operator, showing that Regge-Wheeler and Zerilli spectra retain their General Relativity values in the fixed-background limit with explicit Kerr-remnant comparison bounds for GW150914
-- Aligned temporal-horizon core terminology with the standalone two-metric chronometric formulation and synchronized companion citation versions
+- Evaluated all 26 confirmed dormant stellar-mass black-hole binaries in the Gaia DR4 two-body orbit catalogue (6.03-37.40 solar masses) as a non-accreting exterior screening control.
+- Confirmed that every system lies 6.3-10.6 orders of magnitude above the two-branch transition scale g_t with saturation radii well inside the binary orbits and clean Keplerian astrometry (median TUWE 0.956).
+- Bundled the public Gaia DR4 two-body-orbit catalogue extract for independent reproduction and standardized equation and table formatting.

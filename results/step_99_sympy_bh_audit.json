@@ -1,0 +1,34 @@
+{
+  "timestamp": "2026-12-27T13:53:16.611661+00:00",
+  "paper": "TEP-BH (Paper 28)",
+  "all_passed": true,
+  "audits": {
+    "audit_1_null_geodesic_shadow_invariance": {
+      "V_eff_standard": "(-2*M/r + 1)/r**2",
+      "V_eff_conformal_identity": "(-2*M/r + 1)/r**2",
+      "r_photon_sphere": "3*M",
+      "V_eff_reciprocal_sigma_plus1": "(-2*M/r + 1)*A(r)**4/r**2",
+      "verified": true
+    },
+    "audit_2_tensor_speed_principal_symbol": {
+      "c_T_sq": "-8*M*alpha_GB*(-2*M/r + 1)/r**3 + 1",
+      "c_T_sq_at_horizon": 1,
+      "c_T_sq_at_infinity": 1,
+      "c_T_sq_at_photon_sphere": "1 - 8*alpha_GB/(81*M**2)",
+      "verified": true
+    },
+    "audit_3_hayward_regular_core": {
+      "F_hayward": "-2*M*r**2/(2*M*ell**2 + r**3) + 1",
+      "core_de_sitter_leading": "1 - r**2/ell**2",
+      "asymptotic_schwarzschild_leading": "-2*M/r + 1",
+      "verified": true
+    },
+    "audit_4_temporal_well_regularity": {
+      "hayward_core_kretschmann_K0": "24/ell**4",
+      "core_curvature_finite": true,
+      "clock_rate_freeze_limit": 0,
+      "clock_rate_strictly_decreasing": true,
+      "verified": true
+    }
+  }
+}
