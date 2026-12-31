@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-27T13:53:16.611661+00:00",
+  "timestamp": "2026-12-31T10:13:25.114955+00:00",
   "paper": "TEP-BH (Paper 28)",
   "all_passed": true,
   "audits": {
@@ -28,6 +28,15 @@
       "core_curvature_finite": true,
       "clock_rate_freeze_limit": 0,
       "clock_rate_strictly_decreasing": true,
+      "verified": true
+    },
+    "audit_5_shared_cone_eikonal_qnm_scaling": {
+      "tilde_bc_over_b_Schw_O1": "160*eta/243 + 1",
+      "shared_cone_eikonal_omega_ratio_O1": "1 - 160*eta/243",
+      "isco_radius_shift_sigma1_O1": "+128*eta/243",
+      "isco_freq_shift_sigma1_O1": "-319*eta/486",
+      "imr_plunge_vs_ringdown_fractional_gap": "1/486 * eta",
+      "exact_rational_slope": "160/243",
       "verified": true
     }
   }

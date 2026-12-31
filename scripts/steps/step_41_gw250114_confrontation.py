@@ -70,12 +70,16 @@ def max_eta_for_mass(M_solar):
 # TEP-sGB QNM shift (correct β normalization)
 # ============================================================
 def qnm_shift_fraction(eta):
-    """QNM frequency shift = 19.6 * β² where β = η/12.
-    This is a leading-order estimate from the horizon shift.
-    NOT a full spectral calculation.
-    """
+    """Fixed-Einstein-frame sGB geometric QNM shift = 19.6 * β² where β = η/12."""
     beta = eta / 12
     return 19.6 * beta**2
+
+
+def qnm_shared_cone_eikonal_fraction(eta):
+    """Paper 0 canonical split-weight shared-cone (c_GW === c_gamma) eikonal light-ring QNM shift:
+    tilde_b_c / b_Schw = 1 + (160/243) * eta + O(eta^2) => delta_omega / omega = -(160/243) * eta.
+    """
+    return -(160.0 / 243.0) * eta
 
 def confront_GW250114():
     """Confront TEP-sGB predictions with GW250114 data."""
@@ -149,11 +153,16 @@ def universal_analysis():
         # Historical isotropic conformal cancellation diagnostic: O(β²) = -0.349% * (|eta|/0.3)²
         shadow_isotropic_pct = -0.349 * (abs(eta_max) / 0.3)**2
 
-        # ISCO on tilde g: O(η) from conformal factor
-        isco_pct = -6.19 * (abs(eta_max) / 0.3)
+        # Canonical sigma=+1 ISCO radius shift on tilde g: delta r_ISCO / (6M) = +(128/243) * eta
+        isco_sigma1_pct = +(128.0 / 243.0) * abs(eta_max) * 100.0
+        isco_freq_sigma1_pct = -(319.0 / 486.0) * abs(eta_max) * 100.0
+        # Retired isotropic benchmark (sigma=-1): -6.19% nonlinear at eta = +0.3
+        isco_isotropic_retired_pct = -6.19 * (abs(eta_max) / 0.3)
+        isco_pct = isco_sigma1_pct
 
-        # QNM shift: O(β²) = 19.6 * (η/12)²
+        # QNM shifts: fixed-Einstein-frame O(β²) vs Paper 0 shared-cone eikonal O(η)
         qnm_pct = 100 * qnm_shift_fraction(eta_max)
+        qnm_shared_cone_eikonal_pct = 100 * qnm_shared_cone_eikonal_fraction(eta_max)
 
         print(f"  {M_solar:12.2e}  {eta_max:10.6f}  {shadow_sigma1_pct:+10.4f}  {isco_pct:+14.4f}  {qnm_pct:+12.4f}")
         results.append({
@@ -161,7 +170,12 @@ def universal_analysis():
             "shadow_pct": shadow_sigma1_pct,
             "shadow_sigma1_pct": shadow_sigma1_pct,
             "shadow_isotropic_pct": shadow_isotropic_pct,
-            "isco_pct": isco_pct, "qnm_pct": qnm_pct
+            "isco_pct": isco_pct,
+            "isco_sigma1_pct": isco_sigma1_pct,
+            "isco_freq_sigma1_pct": isco_freq_sigma1_pct,
+            "isco_isotropic_retired_pct": isco_isotropic_retired_pct,
+            "qnm_pct": qnm_pct,
+            "qnm_shared_cone_eikonal_pct": qnm_shared_cone_eikonal_pct,
         })
 
     print()
@@ -172,26 +186,25 @@ def universal_analysis():
     print(f"     - GW250114 (68 M_sun): shadow {results[3]['shadow_pct']:+.6f}%, ISCO {results[3]['isco_pct']:+.6f}%")
     print(f"     - Sgr A* (10^6 M_sun): shadow {results[5]['shadow_pct']:+.2e}%, ISCO {results[5]['isco_pct']:+.2e}%")
     print()
-    print("  2. The ISCO shift is O(η) and dominates over the O(η²) shadow shift.")
-    print("     The frame-split (opposite signs, different orders) is a divergence:")
-    print("     shadow contracts while matter-metric ISCO expands.")
+    print("  2. On canonical sigma=+1, both shadow (+160/243 * eta at O(eta)) and")
+    print("     coordinate matter-metric ISCO (+128/243 * eta) expand at O(η), while")
+    print("     ISCO orbital frequency (-319/486 * eta) and shared-cone eikonal ringdown")
+    print("     (-320/486 * eta) lock to the Keplerian inspiral shift (-324/486 * eta).")
     print()
-    print("  3. The strongest signal is the ISCO on tilde_g for low-mass BHs:")
-    print(f"     - 10 M_sun: ISCO shift = {results[0]['isco_pct']:.4f}% (potentially observable)")
-    print(f"     - 30 M_sun: ISCO shift = {results[1]['isco_pct']:.6f}%")
-    print(f"     - 60 M_sun: ISCO shift = {results[2]['isco_pct']:.6f}%")
+    print("  3. The strongest near-term ISCO shift on tilde_g is for low-mass BHs:")
+    print(f"     - 10 M_sun: ISCO radius shift = {results[0]['isco_pct']:+.4f}% (potentially observable)")
+    print(f"     - 30 M_sun: ISCO radius shift = {results[1]['isco_pct']:+.6f}%")
+    print(f"     - 60 M_sun: ISCO radius shift = {results[2]['isco_pct']:+.6f}%")
     print()
-    print("  4. The QNM shift is negligible for all sources within current bounds.")
+    print("  4. The fixed-Einstein-frame O(η²) QNM shift is negligible within current bounds.")
     print()
-    print("  5. The frame-split is NOT a detection by sign divergence alone.")
-    print("     A quantitative consistency relation between shadow, ISCO, and QNM")
-    print("     — derived from one frozen action — is needed as the discriminator.")
+    print("  5. Quantitative consistency between shadow, ISCO, and ringdown")
+    print("     — derived from one frozen action — provides the multi-observable test.")
     print()
-    print("  CONCLUSION: TEP-sGB is observationally viable but the frame-split")
-    print("  signature is extremely small within current α_GB constraints.")
+    print("  CONCLUSION: TEP-sGB is observationally viable within current α_GB constraints.")
     print("  The strongest near-term probe is the ISCO on tilde_g for low-mass")
-    print("  stellar black holes (M ~ 10 M_sun), where the O(η) conformal")
-    print("  factor produces a ~0.75% ISCO shift at the observational bound.")
+    print("  stellar black holes (M ~ 10 M_sun), where the canonical sigma=+1 O(η)")
+    print(f"  coupling produces a {results[0]['isco_pct']:+.2f}% coordinate ISCO shift at the observational bound.")
     print("  Next-generation detectors (ET, CE) and precision spectroscopy")
     print("  of low-mass mergers offer the best path forward.")
 
@@ -228,7 +241,11 @@ if __name__ == "__main__":
              "shadow_sigma1_pct": r["shadow_sigma1_pct"],
              "shadow_isotropic_pct": r["shadow_isotropic_pct"],
              "isco_pct": r["isco_pct"],
-             "qnm_pct": r["qnm_pct"]}
+             "isco_sigma1_pct": r["isco_sigma1_pct"],
+             "isco_freq_sigma1_pct": r["isco_freq_sigma1_pct"],
+             "isco_isotropic_retired_pct": r["isco_isotropic_retired_pct"],
+             "qnm_pct": r["qnm_pct"],
+             "qnm_shared_cone_eikonal_pct": r["qnm_shared_cone_eikonal_pct"]}
             for r in results
         ],
     }

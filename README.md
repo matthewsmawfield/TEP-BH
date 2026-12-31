@@ -5,8 +5,8 @@
 ![TEP-BH: Black Holes and the Temporal Horizon](site/public/image.webp)
 
 **Author:** Matthew Lukin Smawfield  
-**Version:** v0.6 (Bahrain)  
-**First published:** 29 July 2026 · **Last updated:** 27 December 2026
+**Version:** v0.7 (Bahrain)  
+**First published:** 29 July 2026 · **Last updated:** 31 December 2026
 **Status:** Preprint  
 **DOI:** [10.5281/zenodo.21677826](https://doi.org/10.5281/zenodo.21677826)  
 **Website:** [https://mlsmawfield.com/tep/bh/](https://mlsmawfield.com/tep/bh/)  
@@ -86,7 +86,7 @@ npm run build
 
 This generates:
 - `site/dist/index.html` — static manuscript
-- `F28-TEP-BH-v0.6-Bahrain.md` — root markdown manuscript
+- `F28-TEP-BH-v0.7-Bahrain.md` — root markdown manuscript
 
 ## PDF Generation
 
@@ -94,7 +94,7 @@ This generates:
 python scripts/utils/generate_site_pdf.py --quality high --wait-time 8
 ```
 
-Generates `F28-TEP-BH-v0.6-Bahrain.pdf` in both the root and `site/public/docs/`.
+Generates `F28-TEP-BH-v0.7-Bahrain.pdf` in both the root and `site/public/docs/`.
 
 ## Project Structure
 
@@ -113,8 +113,8 @@ TEP-BH/
 │   ├── build.js          # Site build script
 │   └── manifest.json     # Site manifest
 ├── manuscripts/          # Markdown manuscripts
-├── F28-TEP-BH-v0.6-Bahrain.md  # Auto-generated root manuscript
-└── F28-TEP-BH-v0.6-Bahrain.pdf # Generated PDF
+├── F28-TEP-BH-v0.7-Bahrain.md  # Auto-generated root manuscript
+└── F28-TEP-BH-v0.7-Bahrain.pdf # Generated PDF
 ```
 
 ## License
@@ -140,7 +140,7 @@ Creative Commons Attribution 4.0 International License (CC BY 4.0) — see [LICE
 | **Paper 12** | [TEP-JWST](https://github.com/matthewsmawfield/TEP-JWST) | A Unified Resolution to the JWST High-Redshift Anomalies | [10.5281/zenodo.19000827](https://doi.org/10.5281/zenodo.19000827) |
 | **Paper 13** | [TEP-WB](https://github.com/matthewsmawfield/TEP-WB) | Temporal Shear Recovery in Gaia DR3 Wide Binaries | [10.5281/zenodo.19102061](https://doi.org/10.5281/zenodo.19102061) |
 | **Paper 14** | [TEP-GNSS-MGEX](https://github.com/matthewsmawfield/TEP-GNSS-MGEX) | MGEX Multi-GNSS Clock Replication | — |
-| **Paper 15** | [TEP-EFA](https://github.com/matthewsmawfield/TEP-EFA) | Temporal Shear in the Earth Flyby Anomaly | [10.5281/zenodo.19454862](https://doi.org/10.5281/zenodo.19454862) |
+| **Paper 15** | [TEP-EFA](https://github.com/matthewsmawfield/TEP-EFA) | Clock-Sector Response in the Earth Flyby Anomaly | [10.5281/zenodo.19454862](https://doi.org/10.5281/zenodo.19454862) |
 | **Paper 16** | [TEP-J0437](https://github.com/matthewsmawfield/TEP-J0437) | Synchronization Holonomy in Pulsar Scintillation | [10.5281/zenodo.19454619](https://doi.org/10.5281/zenodo.19454619) |
 | **Paper 17** | [TEP-LLR](https://github.com/matthewsmawfield/TEP-LLR) | Lunar Laser Ranging and the Nordtvedt Effect | [10.5281/zenodo.19446028](https://doi.org/10.5281/zenodo.19446028) |
 | **Paper 18** | [TEP-HC](https://github.com/matthewsmawfield/TEP-HC) | EFT Mapping and Acoustic Peak Constraints via hi_class | [10.5281/zenodo.20572722](https://doi.org/10.5281/zenodo.20572722) |
@@ -157,7 +157,7 @@ Creative Commons Attribution 4.0 International License (CC BY 4.0) — see [LICE
   journal={Zenodo},
   year={2026},
   doi={10.5281/zenodo.21677826},
-  note={Preprint v0.6 (Bahrain)},
+  note={Preprint v0.7 (Bahrain)},
   license={CC-BY-4.0}
 }
 ```

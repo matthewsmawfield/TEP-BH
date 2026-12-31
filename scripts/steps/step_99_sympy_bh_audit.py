@@ -159,6 +159,47 @@ def audit_4_temporal_well_regularity() -> dict:
     }
 
 
+def audit_5_shared_cone_eikonal_qnm_scaling() -> dict:
+    """Verify exact O(eta) envelope-theorem critical impact parameter and shared-cone eikonal QNM shift."""
+    r, M, eta = sp.symbols("r M eta", positive=True)
+    eps = sp.Symbol("eps", real=True)
+    # Sotiriou-Zhou scalar profile with Q_s = 2 alpha_GB / M = (2/3) eta M:
+    phi_sz = eps * (sp.Rational(2, 3) * eta * M) * (1 / r + M / r**2 + sp.Rational(4, 3) * M**2 / r**3)
+    F = 1 - 2 * M / r
+    V_eff_s1 = sp.exp(-4 * phi_sz) * F / r**2
+    # By envelope theorem around dV_eff/dr|_{r=3M} = 0, tilde_b_c / b_Schw to O(eps):
+    b_Schw = 3 * sp.sqrt(3) * M
+    bc_ratio = sp.series(1 / sp.sqrt(V_eff_s1.subs(r, 3 * M)) / b_Schw, eps, 0, 2).removeO().subs(eps, 1)
+    assert sp.simplify(bc_ratio - (1 + sp.Rational(160, 243) * eta)) == 0
+    eikonal_qnm_ratio = sp.series(1 / (1 + eps * sp.Rational(160, 243) * eta), eps, 0, 2).removeO().subs(eps, 1)
+    assert sp.simplify(eikonal_qnm_ratio - (1 - sp.Rational(160, 243) * eta)) == 0
+
+    # Verify canonical sigma = +1 ISCO radius (+128/243 eta) and frequency (-319/486 eta) IMR alignment:
+    r1 = sp.Symbol("r1", real=True)
+    ft = (1 - 2 * phi_sz) * F
+    ht = (1 + 2 * phi_sz) * r**2
+    ftp, htp = sp.diff(ft, r), sp.diff(ht, r)
+    num_L2p = sp.numer(sp.together(sp.diff(ftp * ht**2 / (ft * htp - ftp * ht), r)))
+    eq_isco1 = sp.diff(num_L2p.subs(r, 6 * M + eps * r1), eps).subs(eps, 0)
+    r1_sol = sp.solve(eq_isco1, r1)[0]
+    assert sp.simplify(r1_sol / (6 * M) - sp.Rational(128, 243) * eta) == 0
+    Om_sq = (sp.diff(sp.exp(-2 * phi_sz) * F, r) / sp.diff(sp.exp(2 * phi_sz) * r**2, r)).subs(
+        r, 6 * M * (1 + eps * sp.Rational(128, 243) * eta)
+    )
+    dOm_isco = sp.simplify(sp.diff(sp.sqrt(Om_sq) * (6 * sp.sqrt(6) * M), eps).subs(eps, 0))
+    assert sp.simplify(dOm_isco + sp.Rational(319, 486) * eta) == 0
+
+    return {
+        "tilde_bc_over_b_Schw_O1": str(bc_ratio),
+        "shared_cone_eikonal_omega_ratio_O1": str(eikonal_qnm_ratio),
+        "isco_radius_shift_sigma1_O1": "+128*eta/243",
+        "isco_freq_shift_sigma1_O1": "-319*eta/486",
+        "imr_plunge_vs_ringdown_fractional_gap": "1/486 * eta",
+        "exact_rational_slope": "160/243",
+        "verified": True,
+    }
+
+
 def main() -> int:
     print("=" * 72)
     print("TEP-BH STEP 99: SYMPY SYMBOLIC AUDIT")
@@ -169,6 +210,7 @@ def main() -> int:
         "audit_2_tensor_speed_principal_symbol": audit_2_tensor_speed_principal_symbol(),
         "audit_3_hayward_regular_core": audit_3_hayward_regular_core(),
         "audit_4_temporal_well_regularity": audit_4_temporal_well_regularity(),
+        "audit_5_shared_cone_eikonal_qnm_scaling": audit_5_shared_cone_eikonal_qnm_scaling(),
     }
 
     all_passed = True
@@ -192,7 +234,7 @@ def main() -> int:
 
     print(f"\nWrote {out_path}")
     print("=" * 72)
-    print(f"TEP-BH SYMPY AUDIT: {'PASSED (4/4)' if all_passed else 'FAILED'}")
+    print(f"TEP-BH SYMPY AUDIT: {'PASSED (5/5)' if all_passed else 'FAILED'}")
     print("=" * 72)
     return 0 if all_passed else 1
 

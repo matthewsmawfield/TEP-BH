@@ -1,5 +1,4 @@
-v0.6 (Bahrain) — 27 December 2026 — Gaia DR4 dormant black-hole wide-binary screening audit
+v0.7 (Bahrain) — 31 December 2026 — Shared light-cone ringdown harmonization with Paper 0
 
-- Evaluated all 26 confirmed dormant stellar-mass black-hole binaries in the Gaia DR4 two-body orbit catalogue (6.03-37.40 solar masses) as a non-accreting exterior screening control.
-- Confirmed that every system lies 6.3-10.6 orders of magnitude above the two-branch transition scale g_t with saturation radii well inside the binary orbits and clean Keplerian astrometry (median TUWE 0.956).
-- Bundled the public Gaia DR4 two-body-orbit catalogue extract for independent reproduction and standardized equation and table formatting.
+- Harmonized the GW250114 quasi-normal-mode ringdown analysis and symbolic checks with Paper 0's shared gravitational–electromagnetic light-cone identity.
+- Updated the ringdown observability tables to distinguish conservative shared-cone compatibility from interior core boundary modifications.

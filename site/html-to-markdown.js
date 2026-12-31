@@ -157,7 +157,7 @@ class HTMLToMarkdownConverter {
             .map((section) => injectPlaceholders(fs.readFileSync(path.join(__dirname, 'components', section.file), 'utf8'), context))
             .join('\n\n');
 
-        const header = `# ${manifest.title}\n**${manifest.author}**\nVersion: ${manifest.version}\nFirst published: ${manifest.first_published} - Last updated: ${manifest.date}\nDOI: ${manifest.doi}\n\n---\n\n`;
+        const header = `# ${manifest.title}\n**${manifest.author}**\nVersion: ${manifest.version}\nFirst published: ${manifest.first_published} · Last updated: ${manifest.date}\nDOI: ${manifest.doi}\n\n---\n\n`;
         const markdown = header + this.htmlToMarkdown(body) + '\n';
         const versionOnly = manifest.version.replace(/\s*\([^)]+\)/, '');
         const outputPath = path.join(__dirname, '..', `F28-TEP-BH-${versionOnly}-${manifest.codename}.md`);
